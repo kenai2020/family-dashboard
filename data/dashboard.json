@@ -51,20 +51,20 @@
       "allDay": true,
       "start": "2026-11-28T00:00:00",
       "end": "2026-11-29T00:00:00",
-      "loc": "Memorial Stadium, Clemson, SC",
       "people": [
         "kort"
-      ]
+      ],
+      "loc": "Memorial Stadium, Clemson, SC"
     },
     {
       "id": "jjsbe2633ehf31i1jrigs780ic",
       "title": "Georgia vs Georgia Tech 🏈",
       "start": "2026-11-28T18:00:00",
       "end": "2026-11-28T21:30:00",
-      "loc": "Sanford Stadium, Athens, GA",
       "people": [
         "thomas"
-      ]
+      ],
+      "loc": "Sanford Stadium, Athens, GA"
     },
     {
       "id": "61hivk80fq22up8sr9im5kdtdo",
@@ -90,20 +90,20 @@
       "title": "Georgia Bulldogs vs TBD (SEC Championship Game) 🏈",
       "start": "2026-12-05T16:00:00",
       "end": "2026-12-05T19:30:00",
-      "loc": "Mercedes-Benz Stadium, Atlanta, GA",
       "people": [
         "thomas"
-      ]
+      ],
+      "loc": "Mercedes-Benz Stadium, Atlanta, GA"
     },
     {
       "id": "4akq1hlot5m84n5llfhqu1q80k",
       "title": "Cowboys at Seahawks 🏈",
       "start": "2026-12-07T20:15:00",
       "end": "2026-12-07T23:15:00",
-      "loc": "Lumen Field, Seattle, WA",
       "people": [
         "thomas"
-      ]
+      ],
+      "loc": "Lumen Field, Seattle, WA"
     },
     {
       "id": "vv5uq7obeju4uc3r9fvjcsmkpg",
@@ -120,10 +120,7 @@
       "start": "2026-12-08T10:30:00",
       "end": "2026-12-08T11:30:00",
       "people": [
-        "thomas",
-        "heather",
-        "kayla",
-        "kort"
+        "thomas"
       ]
     },
     {
@@ -159,10 +156,10 @@
       "title": "Cowboys at Rams 🏈",
       "start": "2026-12-20T16:25:00",
       "end": "2026-12-20T19:25:00",
-      "loc": "SoFi Stadium, Inglewood, CA",
       "people": [
         "thomas"
-      ]
+      ],
+      "loc": "SoFi Stadium, Inglewood, CA"
     },
     {
       "id": "fb088d3l3pid7s3lvt6d2p4sf4",
@@ -211,10 +208,10 @@
       "title": "Cowboys vs Jaguars 🏈",
       "start": "2026-12-27T20:20:00",
       "end": "2026-12-27T23:20:00",
-      "loc": "AT&T Stadium, Arlington, TX",
       "people": [
         "thomas"
-      ]
+      ],
+      "loc": "AT&T Stadium, Arlington, TX"
     },
     {
       "id": "hosi14krp448o7qv8l2625pdk8",
@@ -257,10 +254,10 @@
       "title": "Cowboys vs Giants 🏈",
       "start": "2027-01-03T13:00:00",
       "end": "2027-01-03T16:00:00",
-      "loc": "AT&T Stadium, Arlington, TX",
       "people": [
         "thomas"
-      ]
+      ],
+      "loc": "AT&T Stadium, Arlington, TX"
     },
     {
       "id": "mtt4lob1qs86gjqis5enrkgfek",
@@ -295,10 +292,10 @@
       "title": "Cowboys at Commanders (Week 18) 🏈 — time TBD",
       "start": "2027-01-10T13:00:00",
       "end": "2027-01-10T16:00:00",
-      "loc": "Northwest Stadium, Landover, MD",
       "people": [
         "thomas"
-      ]
+      ],
+      "loc": "Northwest Stadium, Landover, MD"
     },
     {
       "id": "71cub3b8armh97ueufdnkk86bf",
