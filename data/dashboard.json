@@ -41,9 +41,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2026-12-04T00:00:00",
-      "end": "2026-12-05T00:00:00",
-      "allDay": true
+      "end": "2026-12-05T00:00:00"
     },
     {
       "id": "78jrapgob686rhed4ve024rr3s",
@@ -51,9 +51,9 @@
       "people": [
         "thomas"
       ],
+      "loc": "Mercedes-Benz Stadium, Atlanta, GA",
       "start": "2026-12-05T16:00:00",
-      "end": "2026-12-05T19:30:00",
-      "loc": "Mercedes-Benz Stadium, Atlanta, GA"
+      "end": "2026-12-05T19:30:00"
     },
     {
       "id": "4akq1hlot5m84n5llfhqu1q80k",
@@ -61,9 +61,9 @@
       "people": [
         "thomas"
       ],
+      "loc": "Lumen Field, Seattle, WA",
       "start": "2026-12-07T20:15:00",
-      "end": "2026-12-07T23:15:00",
-      "loc": "Lumen Field, Seattle, WA"
+      "end": "2026-12-07T23:15:00"
     },
     {
       "id": "vv5uq7obeju4uc3r9fvjcsmkpg",
@@ -78,10 +78,7 @@
       "id": "016fmqouilhsf2sghkt4si9g0k",
       "title": "Doc Appt (Yearly)",
       "people": [
-        "thomas",
-        "heather",
-        "kayla",
-        "kort"
+        "thomas"
       ],
       "start": "2026-12-08T10:30:00",
       "end": "2026-12-08T11:30:00"
@@ -101,9 +98,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2026-12-16T00:00:00",
-      "end": "2026-12-17T00:00:00",
-      "allDay": true
+      "end": "2026-12-17T00:00:00"
     },
     {
       "id": "9vf5jf8dtrktekh6ce9al13eqg",
@@ -120,9 +117,9 @@
       "people": [
         "thomas"
       ],
+      "loc": "SoFi Stadium, Inglewood, CA",
       "start": "2026-12-20T16:25:00",
-      "end": "2026-12-20T19:25:00",
-      "loc": "SoFi Stadium, Inglewood, CA"
+      "end": "2026-12-20T19:25:00"
     },
     {
       "id": "fb088d3l3pid7s3lvt6d2p4sf4",
@@ -130,9 +127,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2026-12-21T00:00:00",
-      "end": "2027-01-02T00:00:00",
-      "allDay": true
+      "end": "2027-01-02T00:00:00"
     },
     {
       "id": "5n5u4d2nedjk1vq037t8fajqg0",
@@ -140,9 +137,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2026-12-24T00:00:00",
-      "end": "2026-12-25T00:00:00",
-      "allDay": true
+      "end": "2026-12-25T00:00:00"
     },
     {
       "id": "5jbpjshd70s18njsk1rjuacag8",
@@ -153,9 +150,9 @@
         "kayla",
         "kort"
       ],
+      "allDay": true,
       "start": "2026-12-25T00:00:00",
-      "end": "2026-12-26T00:00:00",
-      "allDay": true
+      "end": "2026-12-26T00:00:00"
     },
     {
       "id": "he6h92bgeascbivtud39r651so",
@@ -172,9 +169,9 @@
       "people": [
         "thomas"
       ],
+      "loc": "AT&T Stadium, Arlington, TX",
       "start": "2026-12-27T20:20:00",
-      "end": "2026-12-27T23:20:00",
-      "loc": "AT&T Stadium, Arlington, TX"
+      "end": "2026-12-27T23:20:00"
     },
     {
       "id": "hosi14krp448o7qv8l2625pdk8",
@@ -185,9 +182,9 @@
         "kayla",
         "kort"
       ],
+      "allDay": true,
       "start": "2026-12-31T00:00:00",
-      "end": "2027-01-01T00:00:00",
-      "allDay": true
+      "end": "2027-01-01T00:00:00"
     },
     {
       "id": "86pppt34ehb5jdimhjnge6vafs",
@@ -198,9 +195,9 @@
         "kayla",
         "kort"
       ],
+      "allDay": true,
       "start": "2027-01-01T00:00:00",
-      "end": "2027-01-02T00:00:00",
-      "allDay": true
+      "end": "2027-01-02T00:00:00"
     },
     {
       "id": "gg12r54gqbej3fbidolhibbjc8",
@@ -208,9 +205,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2027-01-01T00:00:00",
-      "end": "2027-01-02T00:00:00",
-      "allDay": true
+      "end": "2027-01-02T00:00:00"
     },
     {
       "id": "a2km5uvrh1icjne777icrommgc",
@@ -218,9 +215,9 @@
       "people": [
         "thomas"
       ],
+      "loc": "AT&T Stadium, Arlington, TX",
       "start": "2027-01-03T13:00:00",
-      "end": "2027-01-03T16:00:00",
-      "loc": "AT&T Stadium, Arlington, TX"
+      "end": "2027-01-03T16:00:00"
     },
     {
       "id": "mtt4lob1qs86gjqis5enrkgfek",
@@ -237,9 +234,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2027-01-04T00:00:00",
-      "end": "2027-01-05T00:00:00",
-      "allDay": true
+      "end": "2027-01-05T00:00:00"
     },
     {
       "id": "j7d0jj08cr9rovuog73fuf280c",
@@ -256,9 +253,9 @@
       "people": [
         "thomas"
       ],
+      "loc": "Northwest Stadium, Landover, MD",
       "start": "2027-01-10T13:00:00",
-      "end": "2027-01-10T16:00:00",
-      "loc": "Northwest Stadium, Landover, MD"
+      "end": "2027-01-10T16:00:00"
     },
     {
       "id": "71cub3b8armh97ueufdnkk86bf",
@@ -266,9 +263,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2027-01-15T00:00:00",
-      "end": "2027-01-16T00:00:00",
-      "allDay": true
+      "end": "2027-01-16T00:00:00"
     },
     {
       "id": "1r6demguoksqvgjlsplachs808",
@@ -276,9 +273,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2027-01-18T00:00:00",
-      "end": "2027-01-19T00:00:00",
-      "allDay": true
+      "end": "2027-01-19T00:00:00"
     },
     {
       "id": "09f3r78dckej88lr3bp8gbutql",
