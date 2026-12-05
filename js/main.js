@@ -8,8 +8,8 @@
 // CACHE-BUSTING: bump CB below whenever any file imported here changes content but keeps its
 // path -- browsers have repeatedly served a stale cached copy of these modules under their
 // unversioned URLs even well after a fresh deploy landed on GitHub Pages.
-var CB = 'v=44';
-import './icons.js?v=44';
+var CB = 'v=45';
+import './icons.js?v=45';
 await import('./real-data.js?' + CB);
 await window.DATA_READY;
 await import('./app.js?' + CB);
@@ -29,3 +29,17 @@ await import('./views/weather.js?' + CB);
 // this dynamic import chain finished (the fetch in real-data.js takes a moment), so its listener
 // never gets attached in time. Start it ourselves instead -- the DOM is already ready by now.
 window.App.start();
+
+// Kiosk fullscreen: browsers only allow entering fullscreen from a user gesture, so request it on
+// the very first tap anywhere. Harmless where the browser doesn't support/allow it (requestFullscreen
+// is just missing or the promise rejects, both swallowed below) -- this is a bonus on top of
+// "Add to Home Screen" picking up manifest.json's "display": "fullscreen", not a replacement for it.
+(function () {
+  function goFullscreen() {
+    document.removeEventListener('pointerdown', goFullscreen);
+    var el = document.documentElement;
+    if (document.fullscreenElement || !el.requestFullscreen) return;
+    el.requestFullscreen().catch(function () { /* ignore -- not every browser/context allows it */ });
+  }
+  document.addEventListener('pointerdown', goFullscreen, { once: true });
+})();
