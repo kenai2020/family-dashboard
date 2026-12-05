@@ -8,4 +8,5 @@ Running list of known issues and ideas not yet resolved. Check items off (`- [x]
 
 ## Done
 
-(none yet)
+- [x] **Grocery list → iPhone Reminders sync was never actually wired up.** Items added on the frame's shopping list only ever saved to that frame's own localStorage; nothing POSTed to the Apps Script/Sheet bridge, even though that bridge existed. Fixed 2026-12-05: `js/app.js` now has a shared `App.postToSheet()` helper (same Apps Script Web App used by the photo gallery), and `js/views/shopping.js`'s `add()` calls it for new/revived items. The Apps Script Web App itself was also deployed this session (it had been built earlier but never actually deployed): `https://script.google.com/macros/s/AKfycbyv4VL4_0Ie6I064r2huG4_j47OTeDK5Mr9JK4rC08qjMuTkjKJJgVtNmj6_M47ets1/exec`. Still outstanding: the user hasn't yet set up the iOS Shortcut that polls `?action=groceries` and adds results to the "grocery" Reminders list — that's a phone-side step only they can do.
+- [x] **Photo gallery delete/edit was built but non-functional** (no Apps Script deployed). Fixed 2026-12-05: Apps Script deployed, URL baked into `gallery.html` as a default, and the photo-cleanup + recipe-email scheduled tasks updated with the real URL.
