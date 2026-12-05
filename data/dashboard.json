@@ -1066,6 +1066,49 @@
         "sausage",
         "black-eyed peas"
       ]
+    },
+    {
+      "id": "rqk06wnu",
+      "title": "Creamy Tuscan Chicken",
+      "ingredients": [
+        "3 large chicken breasts, boneless and skinless, sliced lengthwise into thin cutlets",
+        "½ teaspoon salt",
+        "¼ teaspoon ground black pepper",
+        "6 tablespoons (50 g) all-purpose flour",
+        "2 tablespoons (30 ml) olive oil",
+        "2 tablespoons (28 g) unsalted butter",
+        "3 cloves garlic, minced",
+        "1 cup (240 ml) chicken stock",
+        "1 cup (240 ml) heavy cream (double cream in the UK)",
+        "½ cup (43 g) grated parmesan cheese",
+        "1 teaspoon chili flakes",
+        "¼ teaspoon oregano",
+        "¼ teaspoon thyme",
+        "⅓ cup (50 g) sundried tomatoes, chopped",
+        "1 tablespoon fresh basil leaves"
+      ],
+      "instructions": [
+        "Season chicken with salt and pepper, then dredge in flour and shake off any excess.",
+        "In a large skillet, heat olive oil and melt the butter over medium heat, swirling the pan to coat evenly.",
+        "Brown the chicken on both sides until golden and cooked through, about 4 to 5 minutes per side (internal temperature should reach 165°F/74°C), working in batches if needed. Transfer to a plate, cover, and set aside.",
+        "Saute the garlic for a minute until fragrant. Add the chicken stock and deglaze the pan, scraping up any browned bits from the bottom.",
+        "Reduce heat to medium-low and add the heavy cream and parmesan cheese. Simmer for a couple of minutes, then season with chili flakes, thyme, and oregano.",
+        "Season with salt and pepper to taste, add the sundried tomatoes, then return the chicken to the sauce. Let it simmer until the sauce thickens.",
+        "Garnish with chopped fresh basil leaves and serve warm over pasta or rice."
+      ],
+      "added": "2026-12-05",
+      "course": [
+        "main"
+      ],
+      "mealType": [
+        "dinner"
+      ],
+      "cuisine": "Italian",
+      "mainIngredients": [
+        "chicken",
+        "parmesan",
+        "cream"
+      ]
     }
   ],
   "meal_plan": {}
