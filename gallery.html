@@ -272,10 +272,11 @@
   var selected = Object.create(null);
   var photos = [];
 
+  var DEFAULT_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyv4VL4_0Ie6I064r2huG4_j47OTeDK5Mr9JK4rC08qjMuTkjKJJgVtNmj6_M47ets1/exec';
   function webAppUrl(forcePrompt) {
     var key = 'gallery_webapp_url';
-    var url = localStorage.getItem(key);
-    if (!url || forcePrompt) {
+    var url = localStorage.getItem(key) || DEFAULT_WEBAPP_URL;
+    if (forcePrompt) {
       var entered = prompt('Paste the Apps Script Web App URL (ends in /exec):', url || '');
       if (entered) {
         url = entered.trim();
