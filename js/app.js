@@ -11,6 +11,23 @@
   App.on = function (e, fn) { (handlers[e] = handlers[e] || []).push(fn); };
   App.emit = function (e, a) { (handlers[e] || []).forEach(function (fn) { fn(a); }); };
 
+  // ------------------------------------------------------------ Apps Script Web App bridge
+  // Same credential-free Sheet-queue bridge used by gallery.html -- lets this static,
+  // no-backend dashboard hand data off to a Google Apps Script Web App (which appends it to a
+  // Sheet tab) without ever holding any credentials itself. "no-cors" means we can't read the
+  // response, so this is fire-and-forget: good enough for a queue a human or scheduled task
+  // reconciles later, not for anything that needs a confirmed result.
+  var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyv4VL4_0Ie6I064r2huG4_j47OTeDK5Mr9JK4rC08qjMuTkjKJJgVtNmj6_M47ets1/exec';
+  App.postToSheet = function (body) {
+    try {
+      fetch(WEBAPP_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      }).catch(function () { /* ignore -- no-cors means we can't see the real result anyway */ });
+    } catch (e) { /* fetch unavailable or blocked -- ignore, this is best-effort */ }
+  };
+
   // ------------------------------------------------------------ time (demo clock)
   var offset = 0;
   App.now = function () { return new Date(Date.now() + offset); };

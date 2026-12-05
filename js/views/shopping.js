@@ -194,6 +194,7 @@
       g.done = false; g.qty = 1;
       msg = 'Added back <b>' + App.esc(g.name) + '</b>';
       paintList();
+      App.postToSheet({ item: g.name });
     } else {
       var cat = D.catalog.filter(function (c) { return c[0].toLowerCase() === name.toLowerCase(); })[0];
       // A catalog entry can carry its own default store as an optional 3rd element
@@ -204,6 +205,10 @@
       D.groceries.push(g);
       msg = 'Added <b>' + App.esc(g.name) + '</b> to ' + g.cat;
       insertRow(g);
+      // Mirror brand-new items to the Google Sheet queue so the "grocery" iOS Reminders list
+      // (synced from that Sheet by a Shortcut the user set up) picks them up too -- a plain
+      // quantity bump on an item already active doesn't need to re-queue it.
+      App.postToSheet({ item: g.name });
     }
     var hadQuery = !!V.query.trim();
     V.query = '';
