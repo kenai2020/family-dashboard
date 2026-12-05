@@ -62,11 +62,12 @@
   text-align: left; z-index: 1;
 }
 .ev:active { transform: scale(.98); }
-.ev-title { font-size: 18px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 30px; }
-.ev-meta { font-size: var(--fs-min); font-weight: 600; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ev-meta b { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; vertical-align: bottom; }
+.ev-title { font-size: 18px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 30px; min-width: 0; max-width: 100%; }
+.ev-meta { font-size: var(--fs-min); font-weight: 600; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%; }
+.ev-meta b { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; vertical-align: bottom; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .ev.is-short { flex-direction: row; align-items: center; gap: 8px; padding-top: 0; padding-bottom: 0; }
-.ev.is-short .ev-title { font-size: 16px; padding-right: 0; flex: none; max-width: 60%; }
+.ev.is-short .ev-title { font-size: 16px; padding-right: 0; flex: 0 1 auto; min-width: 0; max-width: 60%; }
+.ev.is-short .ev-meta { flex: 1 1 auto; min-width: 0; }
 .ev.is-short .ev-with { display: none; }
 .ev.is-half.is-short .ev-meta { display: none; }
 .ev.is-half.is-short .ev-title { max-width: 100%; flex: 1; min-width: 0; }
