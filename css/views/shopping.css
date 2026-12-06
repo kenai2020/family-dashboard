@@ -7,6 +7,14 @@
 .s-send { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--card); color: var(--ink); }
 .s-send:active { background: var(--ink); color: var(--paper); }
 
+/* As more stores get added (Trader Joe's, Walmart, ...) the pill row and the
+   "Add to" row can outgrow the screen -- let both wrap onto a second line and
+   shrink their buttons a bit, rather than silently running off the edge. */
+.s-stores { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; row-gap: 6px; justify-content: flex-end; }
+.s-stores button { min-height: 44px; padding: 0 14px; font-size: 14px; }
+.s-add-store { flex-wrap: wrap; row-gap: 6px; }
+.s-add-store button { min-height: 44px; padding: 0 14px; font-size: 14px; }
+
 .qr-sheet { text-align: center; }
 .qr-wrap { margin: 10px auto 18px; max-width: 320px; }
 .qr-wrap svg { width: 100%; height: auto; display: block; }

@@ -337,6 +337,14 @@
     {
       "id": "other",
       "name": "Other"
+    },
+    {
+      "id": "trader-joes",
+      "name": "Trader Joe's"
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart"
     }
   ],
   "catOrder": {
@@ -365,6 +373,22 @@
       "Bakery"
     ],
     "other": [
+      "Produce",
+      "Dairy & Eggs",
+      "Bakery",
+      "Meat & Fish",
+      "Beverages",
+      "Household"
+    ],
+    "trader-joes": [
+      "Produce",
+      "Dairy & Eggs",
+      "Bakery",
+      "Meat & Fish",
+      "Beverages",
+      "Household"
+    ],
+    "walmart": [
       "Produce",
       "Dairy & Eggs",
       "Bakery",
