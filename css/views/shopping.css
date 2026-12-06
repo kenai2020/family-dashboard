@@ -7,7 +7,7 @@
 /* As more stores get added (Trader Joe's, Walmart, ...) the pill row and the
    "Add to" row can outgrow the screen -- let both wrap onto a second line and
    shrink their buttons a bit, rather than silently running off the edge. */
-.s-stores { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; row-gap: 6px; justify-content: flex-end; }
+.s-stores { flex: 0 1 auto; min-width: 0; flex-wrap: wrap; row-gap: 6px; justify-content: flex-end; }
 .s-stores button { min-height: 44px; padding: 0 14px; font-size: 14px; }
 .s-add-store { flex-wrap: wrap; row-gap: 6px; }
 .s-add-store button { min-height: 44px; padding: 0 14px; font-size: 14px; }
