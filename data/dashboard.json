@@ -498,6 +498,11 @@
       "costco"
     ],
     [
+      "Protein Shakes",
+      "Beverages",
+      "costco"
+    ],
+    [
       "Moo Food",
       "Household",
       "other"
@@ -1209,7 +1214,8 @@
       "Toilet paper",
       "Paper towels",
       "Cold Brew",
-      "Frozen Pizza"
+      "Frozen Pizza",
+      "Protein Shakes"
     ],
     "other": [
       "Moo Food"
