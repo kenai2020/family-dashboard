@@ -58,6 +58,19 @@
   box-shadow: inset 0 0 0 2px var(--line); color: var(--mute);
 }
 .mr-add:active { background: var(--ink); color: var(--paper); box-shadow: none; transform: scale(1.08); }
+/* Temporary quantity scaling: a tappable amount, an inline input while editing it, and a
+   small reset link that only shows up once a recipe's amounts have actually been scaled. */
+.mr-ing-qty { font-weight: 800; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+.mr-ing-qty:active { color: var(--mute); }
+.mr-ing-input {
+  width: 64px; font: inherit; font-weight: 800; text-align: center; border-radius: 8px;
+  padding: 2px 4px; border: none; box-shadow: inset 0 0 0 2px var(--ink); background: var(--paper);
+}
+.mr-ing-reset {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 16px; color: var(--mute);
+  margin-top: 2px; padding: 6px 0;
+}
+.mr-ing-reset:active { color: var(--ink); }
 .mr-steps { margin: 4px 0 20px 26px; display: flex; flex-direction: column; gap: 10px; font-size: 20px; line-height: 1.4; }
 .mr-steps li { padding-left: 4px; }
 

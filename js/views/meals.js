@@ -23,7 +23,15 @@
     // across facets); q is a free-text search over title/mainIngredients/ingredients, applied
     // directly to rendered cards (see applySearchVisibility) rather than through paint(), so
     // typing doesn't steal focus by re-rendering the input on every keystroke.
-    filters: { course: [], mealType: [], cuisine: [] }, q: ''
+    filters: { course: [], mealType: [], cuisine: [] }, q: '',
+    // Temporary per-recipe ingredient scaling ("I only have 1 lb of chicken, not 2") -- scale:
+    // recipe id -> multiplier, editingQty: "recipeId:ingredientIndex" of the line currently
+    // showing an input instead of its usual tappable amount. Deliberately NOT persisted
+    // anywhere (not dashboard.json, not localStorage): it's meant to reset back to the
+    // recipe's real stored amounts next time the recipe is reopened/re-expanded, so it never
+    // risks drifting out of sync with what's actually written down. See the "collapsing" branch
+    // of data-toggle-item and openRecipeSheet's onClose below for where it gets cleared.
+    scale: {}, editingQty: null
   };
   var DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   var DOW_FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -111,11 +119,120 @@
     return idx === -1;
   }
 
+  // ------------------------------------------------------------ ingredient-quantity scaling
+  // Ingredients are stored as plain free-text lines ("2 lbs chicken thighs"), not structured
+  // {amount, unit, name} data, so scaling means: parse a leading quantity off the front of the
+  // line, scale just that number, and glue it back onto the unchanged rest of the line. Lines
+  // with no parseable leading quantity ("Salt and pepper to taste") are left alone -- there's
+  // nothing to scale, and that's fine.
+  // Order matters: more specific patterns first, since regex alternation takes the first match
+  // at a given position. "1½" (no space -- how recipes commonly write it) has to be checked
+  // before a bare "1" would otherwise grab just the whole number and strand the glyph in `rest`.
+  var QTY_RE = /^\s*(\d+\s+\d+\/\d+|\d+[½¼¾⅓⅔⅛⅜⅝⅞]|\d+\/\d+|\d*\.\d+|\d+|[½¼¾⅓⅔⅛⅜⅝⅞])\s*/;
+  var FRAC_GLYPHS = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 0.125, '⅜': 0.375, '⅝': 0.625, '⅞': 0.875 };
+  function qtyToNumber(s) {
+    s = (s || '').trim();
+    if (FRAC_GLYPHS[s] != null) return FRAC_GLYPHS[s];
+    var m;
+    if ((m = s.match(/^(\d+)\s+(\d+)\/(\d+)$/))) return (+m[1]) + (+m[2]) / (+m[3]); // "1 1/2"
+    if ((m = s.match(/^(\d+)([½¼¾⅓⅔⅛⅜⅝⅞])$/))) return (+m[1]) + FRAC_GLYPHS[m[2]]; // "1½"
+    if ((m = s.match(/^(\d+)\/(\d+)$/))) return (+m[1]) / (+m[2]); // "1/2"
+    return parseFloat(s);
+  }
+  // Prefer a friendly fraction glyph for anything close to a common one (within a small
+  // tolerance, to absorb float noise from e.g. 2/3 * something) -- a recipe reads much more
+  // naturally as "1 1/3 cups" than "1.33 cups".
+  var NICE_FRACS = [[0.125, '⅛'], [0.25, '¼'], [1 / 3, '⅓'], [0.375, '⅜'], [0.5, '½'], [0.625, '⅝'], [2 / 3, '⅔'], [0.75, '¾'], [0.875, '⅞']];
+  function numberToQty(n) {
+    if (!isFinite(n) || n <= 0) return '0';
+    var whole = Math.floor(n + 1e-6), frac = n - whole;
+    if (frac < 0.02) return '' + whole;
+    var best = null, bestDiff = 0.02;
+    for (var i = 0; i < NICE_FRACS.length; i++) {
+      var d = Math.abs(frac - NICE_FRACS[i][0]);
+      if (d < bestDiff) { bestDiff = d; best = NICE_FRACS[i][1]; }
+    }
+    if (best) return (whole > 0 ? whole + ' ' : '') + best;
+    return '' + (Math.round(n * 100) / 100); // e.g. 1.17 -- no clean fraction, just round it
+  }
+  // Returns {num, lead, rest} for a line with a parseable leading quantity, or null. `rest` is
+  // everything after that quantity (and its trailing whitespace), e.g. "chicken thighs".
+  function parseLeadingQty(raw) {
+    var m = raw.match(QTY_RE);
+    if (!m) return null;
+    var num = qtyToNumber(m[1]);
+    if (!isFinite(num) || num <= 0) return null;
+    return { num: num, lead: m[1], rest: raw.slice(m[0].length) };
+  }
+  // The actual text to add to Shopping, or to show when not mid-edit: the line's quantity
+  // scaled by `factor` (1 = untouched), or the original line verbatim if it has none.
+  function scaledIngredientText(raw, factor) {
+    var p = parseLeadingQty(raw);
+    if (!p || !factor || factor === 1) return raw;
+    return numberToQty(p.num * factor) + ' ' + p.rest;
+  }
+
   // ------------------------------------------------------------ shared recipe markup
   function ingredientsHTML(r) {
-    return '<ul class="mr-ing">' + r.ingredients.map(function (ing, i) {
-      return '<li><button class="mr-add" data-add-ing="' + r.id + ':' + i + '" aria-label="Add to shopping list">' + App.icon('plus', 18) + '</button><span>' + App.esc(ing) + '</span></li>';
-    }).join('') + '</ul>';
+    var factor = V.scale[r.id] || 1;
+    var lines = r.ingredients.map(function (ing, i) {
+      var ek = r.id + ':' + i, p = parseLeadingQty(ing), body;
+      if (V.editingQty === ek) {
+        var cur = p ? Math.round(p.num * factor * 1000) / 1000 : '';
+        body = '<input class="mr-ing-input" type="text" inputmode="decimal" data-qty-input="' + ek + '" value="' + cur + '">' +
+          (p ? ' ' + App.esc(p.rest) : '');
+      } else if (p) {
+        body = '<button class="mr-ing-qty" data-edit-qty="' + ek + '">' + App.esc(factor === 1 ? p.lead : numberToQty(p.num * factor)) + '</button> ' + App.esc(p.rest);
+      } else {
+        body = App.esc(ing);
+      }
+      return '<li><button class="mr-add" data-add-ing="' + r.id + ':' + i + '" aria-label="Add to shopping list">' + App.icon('plus', 18) + '</button><span>' + body + '</span></li>';
+    }).join('');
+    return '<div data-ing-wrap="' + r.id + '"><ul class="mr-ing">' + lines + '</ul>' +
+      (factor !== 1 ? '<button class="mr-ing-reset" data-reset-scale="' + r.id + '">' + App.icon('undo', 16) + ' Reset to original amounts</button>' : '') +
+      '</div>';
+  }
+  // Click/keyboard wiring for the tap-to-edit quantity buttons + inline input + reset link,
+  // shared between the "This week" pane (re-rendered via the view's own paint()) and the
+  // Recipes-tab sheet (re-rendered by replacing just its [data-ing-wrap] node, via `repaint`).
+  function wireQtyEditing(root, repaint) {
+    root.addEventListener('click', function (e) {
+      var t;
+      if ((t = e.target.closest('[data-edit-qty]'))) {
+        V.editingQty = t.dataset.editQty;
+        repaint();
+        var inp = root.querySelector('[data-qty-input]');
+        if (inp) { inp.focus(); inp.select(); }
+        return;
+      }
+      if ((t = e.target.closest('[data-reset-scale]'))) {
+        delete V.scale[t.dataset.resetScale];
+        V.editingQty = null;
+        repaint();
+        return;
+      }
+    });
+    function commit() {
+      var ek = V.editingQty;
+      if (!ek) return;
+      var parts = ek.split(':'), r = recipeById(parts[0]);
+      V.editingQty = null;
+      if (r) {
+        var inp = root.querySelector('[data-qty-input]');
+        var orig = parseLeadingQty(r.ingredients[+parts[1]]);
+        var typed = inp ? qtyToNumber(inp.value) : NaN;
+        if (orig && isFinite(typed) && typed > 0) V.scale[r.id] = typed / orig.num;
+      }
+      repaint();
+    }
+    root.addEventListener('keydown', function (e) {
+      if (!e.target.matches || !e.target.matches('[data-qty-input]')) return;
+      if (e.key === 'Enter') { e.preventDefault(); commit(); }
+      if (e.key === 'Escape') { V.editingQty = null; repaint(); }
+    });
+    root.addEventListener('focusout', function (e) {
+      if (e.target.matches && e.target.matches('[data-qty-input]')) commit();
+    });
   }
   function instructionsHTML(r) {
     if (!r.instructions || !r.instructions.length) return '';
@@ -253,12 +370,17 @@
       '</div>',
       {
         cls: 'sheet--wide',
+        onClose: function () { delete V.scale[r.id]; V.editingQty = null; },
         onMount: function (s) {
+          wireQtyEditing(s, function () {
+            var wrap = s.querySelector('[data-ing-wrap="' + r.id + '"]');
+            if (wrap) wrap.outerHTML = ingredientsHTML(r);
+          });
           s.addEventListener('click', function (e) {
             var t;
             if ((t = e.target.closest('[data-add-ing]'))) {
               var parts = t.dataset.addIng.split(':'), rec = recipeById(parts[0]);
-              if (rec) addIngredientToShopping(rec.ingredients[+parts[1]]);
+              if (rec) addIngredientToShopping(scaledIngredientText(rec.ingredients[+parts[1]], V.scale[rec.id] || 1));
               return;
             }
             if ((t = e.target.closest('[data-assign-day]'))) {
@@ -329,8 +451,14 @@
     if ((t = e.target.closest('[data-day]'))) { V.day = +t.dataset.day; paint(); return; }
     if ((t = e.target.closest('[data-choose]'))) { V.assignTarget = t.dataset.choose; V.tab = 'recipes'; paint(); return; }
     if ((t = e.target.closest('[data-toggle-item]'))) {
-      var ek0 = t.dataset.toggleItem;
-      V.expanded[ek0] = !V.expanded[ek0];
+      var ek0 = t.dataset.toggleItem, wasOpen = !!V.expanded[ek0];
+      V.expanded[ek0] = !wasOpen;
+      if (wasOpen) {
+        // Collapsing -- clear any temporary scaling for this recipe so it comes back fresh
+        // (original amounts) the next time it's expanded, same idea as closing the sheet.
+        var ekParts = ek0.split(':'), rec0 = recipeById(dayItems(ekParts[0])[+ekParts[1]]);
+        if (rec0) { delete V.scale[rec0.id]; V.editingQty = null; }
+      }
       paint();
       return;
     }
@@ -346,7 +474,7 @@
     if ((t = e.target.closest('[data-quick-sheet]'))) { openQuickSheet(t.dataset.quickSheet); return; }
     if ((t = e.target.closest('[data-add-ing]'))) {
       var parts = t.dataset.addIng.split(':'), rec = recipeById(parts[0]);
-      if (rec) addIngredientToShopping(rec.ingredients[+parts[1]]);
+      if (rec) addIngredientToShopping(scaledIngredientText(rec.ingredients[+parts[1]], V.scale[rec.id] || 1));
       return;
     }
     if ((t = e.target.closest('[data-recipe]'))) {
@@ -374,6 +502,7 @@
       if (!el.firstChild) {
         el.innerHTML = '<div class="meals"><div class="meals-seg"></div><div class="meals-body"></div></div>';
         el.addEventListener('click', onClick);
+        wireQtyEditing(el, paint);
         // Live search: update visibility directly (no paint()) so the input never loses focus
         // mid-keystroke the way a full re-render would.
         el.addEventListener('input', function (e) {
