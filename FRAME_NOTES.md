@@ -136,6 +136,12 @@ dashboard.json must also be explicitly added in real-data.js, or it's silently d
   open; see `BACKLOG.md`.
 - **Split grocery→Reminders sync by store** (not just "grocery" for every store) — plan
   written up in `BACKLOG.md`, not started.
+- **Left-rail "Countdown" button: a short tap doesn't keep the picker sheet open.** Reported
+  2026-12-06. My first guess (pointerdown-opens/trailing-click-closes race) turned out to be
+  wrong on closer inspection — `App.sheet`'s scrim click listener is already deliberately
+  deferred via `setTimeout(..., 0)` specifically to avoid that exact race (see the comment
+  above it, ~line 265 of `js/app.js`). Root cause still unknown; needs an actual on-device
+  repro. See `BACKLOG.md` for the corrected note.
 
 ### Local testing workflow
 `python3 -m http.server 8111` from the repo root, then headless Playwright scripts
@@ -155,6 +161,53 @@ conversation for the exact lines to use).
 ---
 
 ## Session Log
+
+### 2026-12-06 afternoon (recipe ingredient scaling)
+- **Added temporary ingredient-quantity scaling to the Meals view** (`js/views/meals.js`,
+  `css/views/meals.css`). Tapping an ingredient's amount — in the Recipes-tab detail sheet or
+  the expanded item under "This week" — swaps it for an inline input; typing a new amount and
+  hitting Enter scales every other parseable amount in that recipe by the same ratio. A
+  "Reset to original amounts" link appears whenever a recipe is scaled.
+  - User explicitly wants this **temporary**, not a permanent edit to the recipe — confirmed
+    with a one-word "Temporary" when asked. Nothing is written to `dashboard.json`; the scale
+    factor lives only in the view's in-memory `V.scale` (keyed by recipe id) and is cleared
+    automatically when the sheet closes (`openRecipeSheet`'s `onClose`) or the "This week" item
+    is collapsed (the `data-toggle-item` handler, only on the closing transition). A full page
+    reload also clears it, same as any other in-memory view state.
+  - Ingredients are stored as plain free-text lines (e.g. `"2 lbs chicken thighs"`), not
+    structured `{amount, unit, name}` data — there was no realistic way to change that without
+    touching every recipe already in `dashboard.json`, so scaling works by regex-parsing a
+    leading quantity off the front of each line and reassembling it after scaling. Handles
+    whole numbers, decimals, ASCII fractions ("1/2", "1 1/2"), and unicode fraction glyphs both
+    bare ("½ cup") and fused directly to a digit with no space ("1½ pounds" — this turned out to
+    be how a real recipe in the data was actually written, caught by testing against it rather
+    than synthetic examples). Lines with no leading quantity ("Salt and pepper to taste") are
+    left untouched — nothing to scale. `numberToQty()` prefers a friendly fraction glyph
+    (⅓, ⅔, ¼, etc.) when the scaled value lands within a small tolerance of one, falling back to
+    a rounded decimal otherwise, so results read like a recipe rather than like calculator output.
+  - `ingredientsHTML(r)` (shared by both call sites) now renders each ingredient's leading
+    quantity as either a tappable button, an inline `<input>` (while that one line is being
+    edited), or plain text (no parseable quantity) — wrapped in a `[data-ing-wrap]` container so
+    either call site can re-render just that piece. `wireQtyEditing(root, repaint)` is the
+    shared click/keydown/focusout wiring (Enter or blur commits the edit, Escape cancels); the
+    "This week" pane passes the view's existing `paint()` as `repaint`, the sheet passes a small
+    closure that replaces just its `[data-ing-wrap]` node so the rest of the open sheet (chips,
+    scroll position) doesn't get disturbed.
+  - Adding a scaled ingredient to the shopping list now passes the *scaled* text through to
+    `addIngredientToShopping()` rather than the recipe's original text — more correct in spirit
+    ("I only need 1 lb, so that's what should go on the list"), though in practice the shopping
+    list's own data model only tracks a plain item count (not a unit amount), so this doesn't
+    yet change what actually shows up there. Worth revisiting if the shopping list ever grows a
+    "how much" field of its own.
+  - Tested locally (Playwright at 1280px, real recipe data) end-to-end: parsing against the
+    actual "Chicken Marsala" recipe's mixed-format ingredient list, scaling up and down,
+    confirming the reset link works, confirming scaling resets on both the sheet-close path and
+    the This-week collapse path, and confirming the add-to-shopping toast still behaves
+    correctly. `js/main.js`'s `CB` bumped 52 → 53 (and `index.html`'s script tag to match).
+  - While reading `App.sheet` for an unrelated reason, noticed the open "Countdown" short-tap
+    bug's logged root-cause guess (pointerdown/trailing-click race) is contradicted by code
+    already in place to prevent exactly that — corrected the note in both `BACKLOG.md` and the
+    "Known open issues" section above; the actual cause is still unknown.
 
 ### 2026-12-06 morning (short follow-up)
 - **Photo captions on the slideshow now show Month/Year only** (e.g. "November 2026"), not the
