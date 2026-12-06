@@ -156,6 +156,21 @@ conversation for the exact lines to use).
 
 ## Session Log
 
+### 2026-12-06 morning (short follow-up)
+- **Photo captions on the slideshow now show Month/Year only** (e.g. "November 2026"), not the
+  full date. The Pair/Collage/Polaroid layouts already did this; only the single-photo
+  Cover/Fit caption still showed the full date (`js/slideshow.js`'s `caption()` — changed to
+  always use `m.monthYear`). Gallery.html's edit form intentionally still shows/edits the full
+  exact date — that's unaffected, only the slideshow *display* changed.
+- **The "Fetch +frame email photos" scheduled task (`trig_01FsCxtCdQ3fkZMXdwYkR6wJ`) now
+  honors an explicit date/place written in the photo email's body**, instead of always using
+  the email's send date and only loosely inferring place. User can now write e.g.
+  "July 4, 2023, Lake Lanier cabin" in the body of an email to `+frame@gmail.com` and that
+  will be used verbatim (date parsed to `YYYY-MM-DD`, month+year-only is accepted too — defaults
+  to the 1st of the month; place used as typed). Falls back to the old behavior (email send
+  date; place only if the subject/body clearly states one) when nothing explicit is written.
+  This only updates the *task's instructions* — nothing in the dashboard's own code changed.
+
 ### 2026-12-05 evening → 2026-12-06 morning
 Main thread: grocery list → iPhone Reminders sync was completely broken (items added on the
 live dashboard never reached the Sheet queue), plus a string of smaller Shopping-tab requests
