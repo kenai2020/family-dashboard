@@ -335,16 +335,16 @@
       "name": "Costco"
     },
     {
-      "id": "other",
-      "name": "Other"
-    },
-    {
       "id": "trader-joes",
       "name": "Trader Joe's"
     },
     {
       "id": "walmart",
       "name": "Walmart"
+    },
+    {
+      "id": "other",
+      "name": "Other"
     }
   ],
   "catOrder": {
@@ -1180,7 +1180,6 @@
       "Frozen Pizza"
     ],
     "other": [
-      "Diet Mt. Dew",
       "Moo Food"
     ],
     "trader-joes": [
