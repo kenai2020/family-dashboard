@@ -58,7 +58,11 @@
         return '<button class="s-ac-row" data-add="' + App.esc(m[0]) + '"><b>' + App.esc(m[0]) + '</b><span class="label">' + (on ? 'On list · ×' + on.qty : m[1]) + '</span>' + App.icon('plus', 26) + '</button>';
       }).join('') + (exact ? '' : '<button class="s-ac-row s-ac-row--new" data-add="' + App.esc(V.query.trim()) + '"><b>Add “' + App.esc(V.query.trim()) + '”</b><span class="label">' + categorize(V.query) + '</span>' + App.icon('plus', 26) + '</button>') + '</div>';
     }
-    return '<div class="label">Usuals · tap to add</div><div class="s-usuals">' + D.usuals.map(usualTile).join('') + '</div>';
+    // "All" shows the shared master list; a specific store tab shows just that store's own
+    // usuals (D.usualsByStore), since the same item (e.g. Diet Mt. Dew) can be a usual under
+    // more than one store without being tied to a single catalog "default store".
+    var usuals = V.store === 'all' ? D.usuals : ((D.usualsByStore && D.usualsByStore[V.store]) || []);
+    return '<div class="label">Usuals · tap to add</div><div class="s-usuals">' + usuals.map(usualTile).join('') + '</div>';
   }
   function usualTile(name) {
     var on = find(name, false);
@@ -237,7 +241,7 @@
       return;
     }
     if ((t = e.target.closest('[data-add]'))) return add(t.dataset.add);
-    if ((t = e.target.closest('[data-store]'))) { V.store = t.dataset.store; return paintList(); }
+    if ((t = e.target.closest('[data-store]'))) { V.store = t.dataset.store; paintList(); return paintSuggest(); }
     if ((t = e.target.closest('[data-add-store]'))) {
       V.addStore = t.dataset.addStore;
       App.$$('[data-add-store]', V.el).forEach(function (b) { b.classList.toggle('is-on', b === t); });

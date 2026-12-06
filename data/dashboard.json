@@ -468,6 +468,26 @@
       "Paper towels",
       "Household",
       "costco"
+    ],
+    [
+      "Cold Brew",
+      "Beverages",
+      "costco"
+    ],
+    [
+      "Frozen Pizza",
+      "Other",
+      "costco"
+    ],
+    [
+      "Moo Food",
+      "Household",
+      "other"
+    ],
+    [
+      "Chicken Teriyaki",
+      "Meat & Fish",
+      "trader-joes"
     ]
   ],
   "usuals": [
@@ -1143,5 +1163,31 @@
       ]
     }
   ],
-  "meal_plan": {}
+  "meal_plan": {},
+  "usualsByStore": {
+    "grocery": [
+      "Bread & buns",
+      "Lunch meat",
+      "Sliced cheese",
+      "Shredded cheese",
+      "Eggs",
+      "Propel"
+    ],
+    "costco": [
+      "Toilet paper",
+      "Paper towels",
+      "Cold Brew",
+      "Frozen Pizza"
+    ],
+    "other": [
+      "Diet Mt. Dew",
+      "Moo Food"
+    ],
+    "trader-joes": [
+      "Chicken Teriyaki"
+    ],
+    "walmart": [
+      "Diet Mt. Dew"
+    ]
+  }
 }

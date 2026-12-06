@@ -38,7 +38,7 @@
     people: [], family: { id: 'family', name: 'Family', color: '#111111', rgb: '17 17 17', ink: '#FFFFFF' }, ALL: [],
     events: [], busyExtras: [],
     routines: DEFAULT_ROUTINES, chores: [], stars: {}, week: {},
-    stores: [], catOrder: {}, groceries: [], catalog: [], usuals: [],
+    stores: [], catOrder: {}, groceries: [], catalog: [], usuals: [], usualsByStore: {},
     weather: { hi: null, lo: null, feels: null, humidity: null, wind: null, t: new Array(24).fill(null), c: new Array(24).fill('cloud'), p: new Array(24).fill(0), outlook: [] },
     photos: [],
     home_status: { lights_on: 0, all_locked: true, inside_temp_f: null },
@@ -326,6 +326,7 @@
     DATA.groceries = storedGroceries !== null ? storedGroceries : (real.groceries || []);
     DATA.catalog = real.catalog || [];
     DATA.usuals = real.usuals || [];
+    DATA.usualsByStore = real.usualsByStore || {};
 
     DATA.weather = Object.assign({}, DATA.weather, real.weather);
     DATA.photos = real.photos || [];
