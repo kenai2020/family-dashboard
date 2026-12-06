@@ -17,7 +17,7 @@
   // Sheet tab) without ever holding any credentials itself. "no-cors" means we can't read the
   // response, so this is fire-and-forget: good enough for a queue a human or scheduled task
   // reconciles later, not for anything that needs a confirmed result.
-  var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyv4VL4_0Ie6I064r2huG4_j47OTeDK5Mr9JK4rC08qjMuTkjKJJgVtNmj6_M47ets1/exec';
+  var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyEv82GfoU9EF2YizTOSUebscfLpj-jKB0EhZOX8Fo8ukskNtyaQCRN_mToQ5vy6jio/exec';
   App.postToSheet = function (body) {
     try {
       fetch(WEBAPP_URL, {
