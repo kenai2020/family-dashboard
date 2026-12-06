@@ -1,0 +1,198 @@
+# Frame Notes
+
+This is the detailed engineering journal for the family dashboard project — the "why" and
+"how" behind things, not just the punch-list in `BACKLOG.md`. Claude: **append a dated entry
+to the Session Log below at the end of every working session**, before any conversation
+summarization happens, so details don't get lost. Keep the "Current State" section above it
+updated too when something in it changes (a URL, an ID, an architectural fact).
+
+Write entries for a reader who has no memory of the conversation — include exact URLs, IDs,
+file paths, and *why* something was done, not just what.
+
+---
+
+## Current State / Key Facts
+
+### What this is
+A kiosk dashboard for the family, displayed on a rooted Walmart Onn photo frame. Static site,
+hosted on GitHub Pages, repo `kenai2020/family-dashboard`, live at
+`https://kenai2020.github.io/family-dashboard/`. Based on Wes Bos's "photo-frame-dashboard"
+(see `LICENSE-upstream-wesbos.md`).
+
+Family members: Thomas ("Daddy", id `thomas`), Heather (`heather`), Kayla (`kayla`), Kort (`kort`).
+Household Gmail: `moosemagnoliabrown@gmail.com` (owns the Calendar, Sheet, and Apps Script).
+Email aliases feeding the dashboard: `+frame@gmail.com` (photos), `+recipe@gmail.com` (recipes).
+
+### Physical frame
+- Displayed via **WebView Browser Tester** (a Chromium-based browser app), not Fully Kiosk
+  Browser — that install was abandoned once frameless/fullscreen was confirmed working via
+  the site's own `manifest.json` + a Fullscreen API trigger.
+- USB/ADB is set up on the user's Windows laptop (`adb version` 1.0.41 confirmed working) for
+  any future sideloading needs. The frame's single USB-C port is normally used for wall power —
+  unplug from the wall and connect to the laptop when ADB access is needed.
+- Real screen width is **1280px**. Always test UI changes at this width, not just a normal
+  browser window — things that look fine at 800px can run off the edge at 1280 in ways that
+  still look "fine" at narrower widths tested casually. (Bit us on 2026-12-05 adding stores.)
+
+### Caching — the single most important gotcha in this repo
+- **The frame's page almost never reloads itself.** `real-data.js`'s 5-minute timer only
+  re-fetches `data/dashboard.json` (which has its own automatic cache-bust via a `?t=timestamp`
+  param) over the *already-running* page. It never re-fetches `index.html`/JS/CSS. A daily
+  forced reload happens at `RELOAD_HOUR = 3` (3am) as the only automatic safety net.
+- This means: a pushed **code** fix sits completely unused on the physical frame until the page
+  actually reloads — restart, power cycle, the 3am reload, or someone manually refreshing it.
+  When debugging "it works on GitHub Pages but not on the frame," stale code is the first
+  suspect, not a logic bug.
+- `js/main.js` has a `CB` cache-buster string (e.g. `'v=51'`), appended as `?v=NN` to every
+  dynamically-imported script (`js/main.js`'s own `<script>` tag in `index.html` too). **Bump
+  this number any time you change a `.js` file**, and update both places (main.js's own
+  declaration and the `<script src="js/main.js?v=NN">` tag in index.html).
+- **CSS files are NOT cache-busted** (`<link>` tags in `index.html` have no `?v=` param). This
+  is a pre-existing gap, not yet fixed — if a CSS change ever seems to not be taking effect
+  even after confirming fresh JS, this is why. Worth fixing properly if it ever causes a
+  real problem.
+
+### Google Sheet + Apps Script bridge
+Static GitHub Pages sites can't hold credentials or write to the repo directly, so the site
+POSTs (via `fetch(url, {mode:'no-cors', ...})`, fire-and-forget) to a Google Apps Script Web
+App, which appends rows to tabs in this Sheet. Separate scheduled tasks poll `GET` endpoints
+on the same Web App and apply the changes to the actual repo.
+
+- **Google Sheet**: `1FkLOPyw4OAT33sqibm-LzCMM-3SyHZl2APOoUpuDIhc` ("Family Dashboard - Grocery
+  Sync"). Tabs: `Sheet1` (groceries: uuid, item, timestamp, status), `PhotoDeletes`,
+  `PhotoEdits`, `Recipes`, and a `Legend` tab documenting allowed recipe-tag values.
+- **Apps Script Web App URL (current, live as of 2026-12-05)**:
+  `https://script.google.com/macros/s/AKfycbyEv82GfoU9EF2YizTOSUebscfLpj-jKB0EhZOX8Fo8ukskNtyaQCRN_mToQ5vy6jio/exec`
+  This is a standalone script project (not bound to the spreadsheet), so it uses
+  `SpreadsheetApp.openById(...)`, not `getActiveSpreadsheet()`.
+- **This URL is hardcoded in FOUR separate places that do not auto-sync with each other** —
+  if the deployment is ever recreated (new URL), all four must be updated by hand:
+  1. `js/app.js` — `WEBAPP_URL` const (grocery sync)
+  2. `gallery.html` — `DEFAULT_WEBAPP_URL` const (photo delete/edit). Note: if anyone ever used
+     the gallery's manual "paste a URL" prompt, that saves an override into that browser's
+     `localStorage['gallery_webapp_url']`, which wins over the new default — clear it via
+     `localStorage.removeItem('gallery_webapp_url')` in that browser's console if gallery
+     actions misbehave after a URL change.
+  3. Two scheduled tasks' prompts (`trig_012GS2e8tPChvkm3JLVdCpfM`, `trig_017ntJYoZqMyhJKQVvNViGkm`
+     — see below)
+  4. **The user's iOS Shortcut** — a manually-typed URL in its "Get Contents of URL" action.
+     This is the one most likely to get missed, since it lives entirely on the user's phone,
+     outside anything Claude can see or push to.
+- **Apps Script deployment gotchas** (learned the hard way, 2026-12-05):
+  - Editing/saving script code does **not** update what the live `/exec` URL serves —
+    deployments are frozen snapshots. Must go Deploy → Manage deployments → edit (pencil) →
+    Version → "New version" → Deploy.
+  - A deployment can return **"Sorry, unable to open the file at this time"** for anonymous
+    (non-owner) visitors while appearing to work perfectly when the owner tests it signed in —
+    because the dashboard's `fetch()` calls use `mode: 'no-cors'`, which turns any response
+    (including that error page) into an opaque "success" the JS can never actually inspect.
+    This silently broke grocery sync for a long stretch without any visible error anywhere.
+    **If a Sheet queue mysteriously stays empty despite the website code looking correct,
+    test the `/exec?action=...` URL yourself from a browser with no Google session (or
+    Incognito) — don't trust a signed-in test.**
+  - If a deployment is broken, don't try to fix it in place — delete and recreate a brand
+    new deployment from scratch. Matching deployment IDs across several archived/broken
+    deployments in the UI (they're all truncated the same way) is close to impossible; a
+    clean new deployment removes the ambiguity entirely.
+
+### Scheduled tasks (`mcp__claude-code-remote__*`)
+As of 2026-12-06 (there may be more not re-checked recently — run `list_triggers` to confirm
+the full current list):
+- `trig_01P6Z6mimZdi26aevGy1UeEq` — "Sync recipe tag corrections from Sheet" (3x/day, ET)
+- `trig_012GS2e8tPChvkm3JLVdCpfM` — "Clean up deleted/edited photos on family dashboard" (every 4h)
+- `trig_01K6RBs9Li9Je338ShH2JLJ7` — "Check Georgia & Clemson postseason football games" (daily 8:13am ET)
+- `trig_017ntJYoZqMyhJKQVvNViGkm` — "Fetch +recipe emails into family dashboard Meals tab" (hourly :44)
+- `trig_01FsCxtCdQ3fkZMXdwYkR6wJ` — "Fetch +frame email photos into family dashboard" (hourly :58)
+- There's also an hourly "Sync Google Calendar to family dashboard" task referenced by name
+  from inside another task's prompt, not independently re-verified recently — confirm it
+  still exists next time scheduled tasks are touched.
+
+### iOS Shortcut (grocery → Reminders)
+Built manually by the user on their phone; Claude cannot see or edit it directly, only give
+step-by-step instructions. Current working shape (confirmed end-to-end 2026-12-05):
+`Get Contents of URL (?action=groceries)` → `Get Dictionary Value` (key `items`) →
+`Repeat with Each` → `Add New Reminder` (title = the `Repeat Item` magic variable, List =
+"grocery") → `End Repeat`. The Apps Script's groceries endpoint returns plain strings (not
+`{id, item}` objects) specifically so this Shortcut doesn't need any per-item key extraction.
+Automatic triggering (a "Reminders is opened" Personal Automation, Ask Before Running off,
+plus an optional daily backup) was recommended but **never explicitly confirmed as set up** —
+worth checking next time groceries come up.
+
+### Shopping tab — stores and categories (2026-12-06)
+Stores, in display order: Grocery, Costco, Trader Joe's, Walmart, Other (`data/dashboard.json`
+`stores` array — `id`s: `grocery`, `costco`, `trader-joes`, `walmart`, `other`). Each store has
+its own category order (`catOrder[storeId]`) and its own "Usuals" quick-add tiles
+(`usualsByStore[storeId]`); "All" shows the original shared `usuals` list unaffected by any of
+this. Known gotcha: `js/real-data.js` builds `window.DATA` field-by-field from
+`dashboard.json` rather than copying it wholesale — **any brand-new top-level key added to
+dashboard.json must also be explicitly added in real-data.js, or it's silently dropped.**
+(`usualsByStore` hit this exact bug on 2026-12-05.)
+
+### Known open issues
+- **Calendar "Today" view: long event titles overflow on the physical frame** but not on
+  GitHub Pages/a normal browser. CSS hardening was added as a defensive measure but did not
+  reproduce/fix it in testing — likely the stale-frame-cache issue described above, but this
+  was never actually confirmed because the user held off on doing a hard reload test. Still
+  open; see `BACKLOG.md`.
+- **Split grocery→Reminders sync by store** (not just "grocery" for every store) — plan
+  written up in `BACKLOG.md`, not started.
+
+### Local testing workflow
+`python3 -m http.server 8111` from the repo root, then headless Playwright scripts
+(`/opt/npm-tools/node_modules/playwright`) in `/tmp/*.js`, screenshots read back via the `Read`
+tool. The dashboard has an idle/ambient "sleep" overlay that can intercept clicks during
+automated testing — `page.mouse.click(...)` once to wake it, or pass `{ force: true }` to
+Playwright clicks. Use `git stash` / `git stash push -- <file>` to isolate CSS/JS testing from
+unrelated local `data/dashboard.json` test-data edits.
+
+### Git conventions
+Always `git add <specific files>` (never `-A`/`.`), commit, `git pull --rebase origin main`,
+then `git push origin main` — several scheduled tasks push to this repo independently, so
+conflicts are expected and the rebase step matters. Commit messages end with the session's
+attribution trailer (varies per session — see the system reminder at the top of the current
+conversation for the exact lines to use).
+
+---
+
+## Session Log
+
+### 2026-12-05 evening → 2026-12-06 morning
+Main thread: grocery list → iPhone Reminders sync was completely broken (items added on the
+live dashboard never reached the Sheet queue), plus a string of smaller Shopping-tab requests
+once that was fixed.
+
+- **Root-caused and fixed the grocery sync.** Spent a long time ruling out cache-busting,
+  JS errors, and the dashboard's own code (all fine) before testing the Apps Script's
+  `/exec?action=groceries` URL directly from a browser with no Google session — got
+  "Sorry, unable to open the file at this time" instead of JSON, even though the deployment
+  "worked" when the owner tested it signed in. Root cause: the dashboard's `no-cors` fetch
+  can never see this failure, so it silently ate every request. Fixed by deleting the old
+  deployment and creating a fresh one: new URL
+  `.../AKfycbyEv82GfoU9EF2YizTOSUebscfLpj-jKB0EhZOX8Fo8ukskNtyaQCRN_mToQ5vy6jio/exec`.
+  Rewired `js/app.js`, `gallery.html`, and two scheduled tasks to it. Then discovered the
+  user's iOS Shortcut *also* had its own stale copy of the old URL (a manually-typed value
+  the code-side rewiring couldn't touch) — updated that too. Confirmed working end-to-end:
+  item added on live site → appears via `?action=groceries` → Shortcut pulls it into Reminders
+  cleanly, no stray IDs.
+- **Added Trader Joe's and Walmart as stores.** Straightforward data change
+  (`stores` + `catOrder` in dashboard.json), but testing at the frame's real 1280px width
+  (not just a default browser window) revealed the store-tabs and "Add to" pill rows don't
+  wrap — Walmart's tab and add-button were running completely off-screen, not just tight.
+  Fixed with `flex-wrap` + smaller buttons in `css/views/shopping.css`.
+- **Removed the "Send to phone" QR code feature** (camera icon, `js/vendor/qrcode.js`, its
+  sheet/markup) — the user asked for it gone now that sync is automatic. This freed up header
+  width, which caused a new minor bug: the store-tabs pill's shaded background stretched to
+  fill the freed space instead of hugging its buttons (`flex: 1 1 auto` was the culprit; fixed
+  by switching to `flex: 0 1 auto`).
+- **Added per-store "Usuals" tiles** (new `usualsByStore` key in dashboard.json). Hit a real
+  bug along the way: `js/real-data.js` only copies a fixed allowlist of fields onto
+  `window.DATA`, so the new key was silently dropped until explicitly added there. Also had
+  to make store-tab clicks repaint the Usuals panel (previously it was store-independent, so
+  nothing ever repainted it on tab switch).
+- **Reordered stores** (Other moved from 3rd to last) and **trimmed Other's Usuals** (removed
+  Diet Mt. Dew — it's now Walmart-only, not also Other).
+- All of the above verified locally via Playwright at the real 1280px frame width before
+  pushing, each time.
+- User asked for this notes file to be created, specifically because detail was being lost
+  across conversation summarization — this file is the result. Going forward: append an entry
+  here at the end of every session, in addition to (not instead of) keeping `BACKLOG.md` current.
