@@ -36,24 +36,14 @@
   },
   "events": [
     {
-      "id": "050ffp5q8t7u6cj60tls4ep18u",
-      "start": "2026-12-04T00:00:00",
-      "end": "2026-12-05T00:00:00",
-      "title": "Kona Ice at BCMS",
-      "people": [
-        "kort"
-      ],
-      "allDay": true
-    },
-    {
       "id": "78jrapgob686rhed4ve024rr3s",
       "start": "2026-12-05T16:00:00",
       "end": "2026-12-05T19:30:00",
       "title": "Georgia Bulldogs vs Texas Longhorns (SEC Championship Game) 🏈",
+      "loc": "Mercedes-Benz Stadium, Atlanta, GA",
       "people": [
         "thomas"
-      ],
-      "loc": "Mercedes-Benz Stadium, Atlanta, GA"
+      ]
     },
     {
       "id": "4aiun4v81gj01itn1khug3fcbu",
@@ -69,10 +59,10 @@
       "start": "2026-12-07T20:15:00",
       "end": "2026-12-07T23:15:00",
       "title": "Cowboys at Seahawks 🏈",
+      "loc": "Lumen Field, Seattle, WA",
       "people": [
         "thomas"
-      ],
-      "loc": "Lumen Field, Seattle, WA"
+      ]
     },
     {
       "id": "vv5uq7obeju4uc3r9fvjcsmkpg",
@@ -106,10 +96,10 @@
       "start": "2026-12-16T00:00:00",
       "end": "2026-12-17T00:00:00",
       "title": "Pizza day",
+      "allDay": true,
       "people": [
         "kort"
-      ],
-      "allDay": true
+      ]
     },
     {
       "id": "9vf5jf8dtrktekh6ce9al13eqg",
@@ -125,46 +115,43 @@
       "start": "2026-12-20T16:25:00",
       "end": "2026-12-20T19:25:00",
       "title": "Cowboys at Rams 🏈",
+      "loc": "SoFi Stadium, Inglewood, CA",
       "people": [
         "thomas"
-      ],
-      "loc": "SoFi Stadium, Inglewood, CA"
+      ]
     },
     {
       "id": "fb088d3l3pid7s3lvt6d2p4sf4",
       "start": "2026-12-21T00:00:00",
       "end": "2027-01-02T00:00:00",
       "title": "Christmas Holidays (Banks Co. Schools)",
+      "allDay": true,
       "people": [
-        "thomas",
-        "heather",
-        "kayla",
         "kort"
-      ],
-      "allDay": true
+      ]
     },
     {
       "id": "5n5u4d2nedjk1vq037t8fajqg0",
       "start": "2026-12-24T00:00:00",
       "end": "2026-12-25T00:00:00",
       "title": "Christmas Eve",
+      "allDay": true,
       "people": [
         "kort"
-      ],
-      "allDay": true
+      ]
     },
     {
       "id": "5jbpjshd70s18njsk1rjuacag8",
       "start": "2026-12-25T00:00:00",
       "end": "2026-12-26T00:00:00",
       "title": "Christmas Day",
+      "allDay": true,
       "people": [
         "thomas",
         "heather",
         "kayla",
         "kort"
-      ],
-      "allDay": true
+      ]
     },
     {
       "id": "he6h92bgeascbivtud39r651so",
@@ -180,56 +167,56 @@
       "start": "2026-12-27T20:20:00",
       "end": "2026-12-27T23:20:00",
       "title": "Cowboys vs Jaguars 🏈",
+      "loc": "AT&T Stadium, Arlington, TX",
       "people": [
         "thomas"
-      ],
-      "loc": "AT&T Stadium, Arlington, TX"
+      ]
     },
     {
       "id": "hosi14krp448o7qv8l2625pdk8",
       "start": "2026-12-31T00:00:00",
       "end": "2027-01-01T00:00:00",
       "title": "New Year's Eve",
+      "allDay": true,
       "people": [
         "thomas",
         "heather",
         "kayla",
         "kort"
-      ],
-      "allDay": true
+      ]
     },
     {
       "id": "86pppt34ehb5jdimhjnge6vafs",
       "start": "2027-01-01T00:00:00",
       "end": "2027-01-02T00:00:00",
       "title": "New Year's Day",
+      "allDay": true,
       "people": [
         "thomas",
         "heather",
         "kayla",
         "kort"
-      ],
-      "allDay": true
+      ]
     },
     {
       "id": "gg12r54gqbej3fbidolhibbjc8",
       "start": "2027-01-01T00:00:00",
       "end": "2027-01-02T00:00:00",
       "title": "New Year's Day Holiday (Banks Co.)",
+      "allDay": true,
       "people": [
         "kort"
-      ],
-      "allDay": true
+      ]
     },
     {
       "id": "a2km5uvrh1icjne777icrommgc",
       "start": "2027-01-03T13:00:00",
       "end": "2027-01-03T16:00:00",
       "title": "Cowboys vs Giants 🏈",
+      "loc": "AT&T Stadium, Arlington, TX",
       "people": [
         "thomas"
-      ],
-      "loc": "AT&T Stadium, Arlington, TX"
+      ]
     },
     {
       "id": "mtt4lob1qs86gjqis5enrkgfek",
@@ -245,10 +232,10 @@
       "start": "2027-01-04T00:00:00",
       "end": "2027-01-05T00:00:00",
       "title": "Professional Learning Day (Banks Co., no school)",
+      "allDay": true,
       "people": [
         "kort"
-      ],
-      "allDay": true
+      ]
     },
     {
       "id": "j7d0jj08cr9rovuog73fuf280c",
@@ -264,30 +251,30 @@
       "start": "2027-01-10T13:00:00",
       "end": "2027-01-10T16:00:00",
       "title": "Cowboys at Commanders (Week 18) 🏈 — time TBD",
+      "loc": "Northwest Stadium, Landover, MD",
       "people": [
         "thomas"
-      ],
-      "loc": "Northwest Stadium, Landover, MD"
+      ]
     },
     {
       "id": "71cub3b8armh97ueufdnkk86bf",
       "start": "2027-01-15T00:00:00",
       "end": "2027-01-16T00:00:00",
       "title": "Kona Ice at BCMS",
+      "allDay": true,
       "people": [
         "kort"
-      ],
-      "allDay": true
+      ]
     },
     {
       "id": "1r6demguoksqvgjlsplachs808",
       "start": "2027-01-18T00:00:00",
       "end": "2027-01-19T00:00:00",
       "title": "MLK Holiday (Banks Co.)",
+      "allDay": true,
       "people": [
         "kort"
-      ],
-      "allDay": true
+      ]
     },
     {
       "id": "09f3r78dckej88lr3bp8gbutql",
