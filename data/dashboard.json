@@ -37,91 +37,93 @@
   "events": [
     {
       "id": "016fmqouilhsf2sghkt4si9g0k",
+      "start": "2026-12-08T10:30:00",
+      "end": "2026-12-08T11:30:00",
       "title": "Doc Appt (Yearly)",
       "people": [
         "thomas"
-      ],
-      "start": "2026-12-08T10:30:00",
-      "end": "2026-12-08T11:30:00"
+      ]
     },
     {
       "id": "aa7pti8qndi03gnd7ehohiqrhk",
+      "start": "2026-12-08T19:00:00",
+      "end": "2026-12-08T21:00:00",
       "title": "Fall Lecture Series: Traditional Christmas Ball Gowns of the 19th Century",
       "people": [
         "heather"
-      ],
-      "start": "2026-12-08T19:00:00",
-      "end": "2026-12-08T21:00:00"
+      ]
     },
     {
       "id": "r51i4vodr6cl32ngfjccfcbc0s",
+      "start": "2026-12-11T11:00:00",
+      "end": "2026-12-11T14:00:00",
       "title": "WL Griffin Christmas Lunch",
       "people": [
         "thomas"
-      ],
-      "start": "2026-12-11T11:00:00",
-      "end": "2026-12-11T14:00:00"
+      ]
     },
     {
       "id": "07o7cgevjnblssuev8sprr9b20",
+      "start": "2026-12-13T16:25:00",
+      "end": "2026-12-13T19:25:00",
       "title": "Seahawks vs Giants 🏈",
       "people": [
         "heather"
-      ],
-      "start": "2026-12-13T16:25:00",
-      "end": "2026-12-13T19:25:00"
+      ]
     },
     {
       "id": "rjtqha5012krha97asr3omc56s",
+      "start": "2026-12-16T00:00:00",
+      "end": "2026-12-17T00:00:00",
       "title": "Pizza day",
       "people": [
         "kort"
       ],
-      "start": "2026-12-16T00:00:00",
-      "end": "2026-12-17T00:00:00",
       "allDay": true
     },
     {
       "id": "9vf5jf8dtrktekh6ce9al13eqg",
+      "start": "2026-12-19T17:00:00",
+      "end": "2026-12-19T20:00:00",
       "title": "Seahawks at Eagles 🏈",
       "people": [
         "heather"
-      ],
-      "start": "2026-12-19T17:00:00",
-      "end": "2026-12-19T20:00:00"
+      ]
     },
     {
       "id": "ea0d2n9n8nbvsin0po1osefm2s",
+      "start": "2026-12-20T16:25:00",
+      "end": "2026-12-20T19:25:00",
       "title": "Cowboys at Rams 🏈",
       "people": [
         "thomas"
       ],
-      "start": "2026-12-20T16:25:00",
-      "end": "2026-12-20T19:25:00",
       "loc": "SoFi Stadium, Inglewood, CA"
     },
     {
       "id": "fb088d3l3pid7s3lvt6d2p4sf4",
+      "start": "2026-12-21T00:00:00",
+      "end": "2027-01-02T00:00:00",
       "title": "Christmas Holidays (Banks Co. Schools)",
       "people": [
         "kort"
       ],
-      "start": "2026-12-21T00:00:00",
-      "end": "2027-01-02T00:00:00",
       "allDay": true
     },
     {
       "id": "5n5u4d2nedjk1vq037t8fajqg0",
+      "start": "2026-12-24T00:00:00",
+      "end": "2026-12-25T00:00:00",
       "title": "Christmas Eve",
       "people": [
         "kort"
       ],
-      "start": "2026-12-24T00:00:00",
-      "end": "2026-12-25T00:00:00",
       "allDay": true
     },
     {
       "id": "5jbpjshd70s18njsk1rjuacag8",
+      "start": "2026-12-25T00:00:00",
+      "end": "2026-12-26T00:00:00",
       "title": "Christmas Day",
       "people": [
         "thomas",
@@ -129,41 +131,41 @@
         "kayla",
         "kort"
       ],
-      "start": "2026-12-25T00:00:00",
-      "end": "2026-12-26T00:00:00",
       "allDay": true
     },
     {
       "id": "he6h92bgeascbivtud39r651so",
+      "start": "2026-12-25T20:15:00",
+      "end": "2026-12-25T23:15:00",
       "title": "Seahawks vs Rams 🏈🎄",
       "people": [
         "heather"
-      ],
-      "start": "2026-12-25T20:15:00",
-      "end": "2026-12-25T23:15:00"
+      ]
     },
     {
       "id": "tkbt7631cp9bad0l9qu0tcnp4g",
+      "start": "2026-12-27T20:20:00",
+      "end": "2026-12-27T23:20:00",
       "title": "Cowboys vs Jaguars 🏈",
       "people": [
         "thomas"
       ],
-      "start": "2026-12-27T20:20:00",
-      "end": "2026-12-27T23:20:00",
       "loc": "AT&T Stadium, Arlington, TX"
     },
     {
       "id": "tcmc2cfsfa2olu42lphej2scf0",
+      "start": "2026-12-29T17:30:00",
+      "end": "2026-12-29T21:00:00",
       "title": "Clemson Tigers vs Oklahoma State Cowboys (Pop-Tarts Bowl) 🏈",
       "people": [
         "kort"
       ],
-      "start": "2026-12-29T17:30:00",
-      "end": "2026-12-29T21:00:00",
       "loc": "Camping World Stadium, Orlando, FL"
     },
     {
       "id": "hosi14krp448o7qv8l2625pdk8",
+      "start": "2026-12-31T00:00:00",
+      "end": "2027-01-01T00:00:00",
       "title": "New Year's Eve",
       "people": [
         "thomas",
@@ -171,12 +173,12 @@
         "kayla",
         "kort"
       ],
-      "start": "2026-12-31T00:00:00",
-      "end": "2027-01-01T00:00:00",
       "allDay": true
     },
     {
       "id": "86pppt34ehb5jdimhjnge6vafs",
+      "start": "2027-01-01T00:00:00",
+      "end": "2027-01-02T00:00:00",
       "title": "New Year's Day",
       "people": [
         "thomas",
@@ -184,106 +186,104 @@
         "kayla",
         "kort"
       ],
-      "start": "2027-01-01T00:00:00",
-      "end": "2027-01-02T00:00:00",
       "allDay": true
     },
     {
       "id": "gg12r54gqbej3fbidolhibbjc8",
+      "start": "2027-01-01T00:00:00",
+      "end": "2027-01-02T00:00:00",
       "title": "New Year's Day Holiday (Banks Co.)",
       "people": [
         "kort"
       ],
-      "start": "2027-01-01T00:00:00",
-      "end": "2027-01-02T00:00:00",
       "allDay": true
     },
     {
       "id": "pujgifvme2ub0r0frcpmsmsem4",
+      "start": "2027-01-01T16:00:00",
+      "end": "2027-01-01T19:30:00",
       "title": "Georgia Bulldogs vs BYU/Indiana Winner (Peach Bowl – CFP Quarterfinal) 🏈",
       "people": [
         "thomas"
       ],
-      "start": "2027-01-01T16:00:00",
-      "end": "2027-01-01T19:30:00",
       "loc": "Mercedes-Benz Stadium, Atlanta, GA"
     },
     {
       "id": "a2km5uvrh1icjne777icrommgc",
+      "start": "2027-01-03T13:00:00",
+      "end": "2027-01-03T16:00:00",
       "title": "Cowboys vs Giants 🏈",
       "people": [
         "thomas"
       ],
-      "start": "2027-01-03T13:00:00",
-      "end": "2027-01-03T16:00:00",
       "loc": "AT&T Stadium, Arlington, TX"
     },
     {
       "id": "mtt4lob1qs86gjqis5enrkgfek",
+      "start": "2027-01-03T13:00:00",
+      "end": "2027-01-03T16:00:00",
       "title": "Seahawks at Panthers 🏈",
       "people": [
         "heather"
-      ],
-      "start": "2027-01-03T13:00:00",
-      "end": "2027-01-03T16:00:00"
+      ]
     },
     {
       "id": "077g4arv2ke0mdfdb272la0n3o",
+      "start": "2027-01-04T00:00:00",
+      "end": "2027-01-05T00:00:00",
       "title": "Professional Learning Day (Banks Co., no school)",
       "people": [
         "kort"
       ],
-      "start": "2027-01-04T00:00:00",
-      "end": "2027-01-05T00:00:00",
       "allDay": true
     },
     {
       "id": "j7d0jj08cr9rovuog73fuf280c",
+      "start": "2027-01-10T13:00:00",
+      "end": "2027-01-10T16:00:00",
       "title": "Seahawks at Rams (Week 18) 🏈 — time TBD",
       "people": [
         "heather"
-      ],
-      "start": "2027-01-10T13:00:00",
-      "end": "2027-01-10T16:00:00"
+      ]
     },
     {
       "id": "tclc7an9p0gnn1eg7qcnvrpsr0",
+      "start": "2027-01-10T13:00:00",
+      "end": "2027-01-10T16:00:00",
       "title": "Cowboys at Commanders (Week 18) 🏈 — time TBD",
       "people": [
         "thomas"
       ],
-      "start": "2027-01-10T13:00:00",
-      "end": "2027-01-10T16:00:00",
       "loc": "Northwest Stadium, Landover, MD"
     },
     {
       "id": "71cub3b8armh97ueufdnkk86bf",
+      "start": "2027-01-15T00:00:00",
+      "end": "2027-01-16T00:00:00",
       "title": "Kona Ice at BCMS",
       "people": [
         "kort"
       ],
-      "start": "2027-01-15T00:00:00",
-      "end": "2027-01-16T00:00:00",
       "allDay": true
     },
     {
       "id": "1r6demguoksqvgjlsplachs808",
+      "start": "2027-01-18T00:00:00",
+      "end": "2027-01-19T00:00:00",
       "title": "MLK Holiday (Banks Co.)",
       "people": [
         "kort"
       ],
-      "start": "2027-01-18T00:00:00",
-      "end": "2027-01-19T00:00:00",
       "allDay": true
     },
     {
       "id": "09f3r78dckej88lr3bp8gbutql",
+      "start": "2027-01-19T08:30:00",
+      "end": "2027-01-19T12:00:00",
       "title": "District Spelling Bee",
       "people": [
         "kort"
-      ],
-      "start": "2027-01-19T08:30:00",
-      "end": "2027-01-19T12:00:00"
+      ]
     }
   ],
   "chores": [
