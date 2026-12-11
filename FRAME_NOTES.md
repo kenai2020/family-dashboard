@@ -24,15 +24,77 @@ Household Gmail: `moosemagnoliabrown@gmail.com` (owns the Calendar, Sheet, and A
 Email aliases feeding the dashboard: `+frame@gmail.com` (photos), `+recipe@gmail.com` (recipes).
 
 ### Physical frame
-- Displayed via **WebView Browser Tester** (a Chromium-based browser app), not Fully Kiosk
-  Browser — that install was abandoned once frameless/fullscreen was confirmed working via
-  the site's own `manifest.json` + a Fullscreen API trigger.
+- **Corrected 2026-12-10 — the entry that used to be here (below) was wrong.** It said the
+  dashboard was displayed via "WebView Browser Tester," a browser app, with fullscreen handled
+  by a JS tap-trigger. That is not how it actually works, and chasing that wrong model wasted a
+  whole troubleshooting session. See "How the frame actually boots / displays the dashboard"
+  immediately below for the real, now-confirmed-working mechanism, and "Known open
+  issues → Placeholder/demo content after power loss" further down for the exact recovery
+  steps. The one true thing in the old entry: `manifest.json`'s `"display": "fullscreen"` really
+  is what makes the dashboard render with no browser chrome — it's just triggered by Android
+  treating the installed dashboard as a selectable **Home app**, not by a browser's own
+  fullscreen API.
 - USB/ADB is set up on the user's Windows laptop (`adb version` 1.0.41 confirmed working) for
   any future sideloading needs. The frame's single USB-C port is normally used for wall power —
-  unplug from the wall and connect to the laptop when ADB access is needed.
+  unplug from the wall and connect to the laptop when ADB access is needed. **Caveat found
+  2026-12-10: the laptop has since failed to recognize the frame over USB at least once** —
+  don't assume ADB access will just work; have an on-device-only fallback in mind too (see
+  below — the actual fix that day didn't end up needing ADB at all).
 - Real screen width is **1280px**. Always test UI changes at this width, not just a normal
   browser window — things that look fine at 800px can run off the edge at 1280 in ways that
   still look "fine" at narrower widths tested casually. (Bit us on 2026-12-05 adding stores.)
+
+### How the frame actually boots / displays the dashboard (confirmed 2026-12-10)
+At some point during original setup, the dashboard was installed as a proper Android app via
+a Chromium-based browser's "Add to Home Screen" feature (almost certainly Firefox, since
+Firefox is the other option that shows up alongside it — see below). Because
+`manifest.json` has `"name": "Home HQ"` and `"display": "fullscreen"`, this created an
+installed, selectable entry named **"Home HQ"** that Android is willing to treat as a
+replacement **Home app** (what launches as the "desktop"/launcher, instead of a normal app
+icon) — and because it's installed this way rather than sitting in a browser tab, it renders
+genuinely fullscreen with zero browser chrome (no address bar, no tabs), honoring
+`manifest.json`'s fullscreen setting natively. This is the real reason the dashboard has ever
+looked "kiosk-like" on this device — **not** a JS `requestFullscreen()` tap-trigger in a
+regular browser tab (that trigger does still exist in `js/main.js` as a harmless no-op bonus,
+but it does nothing in a plain WebView/browser context, which is why tapping the screen
+appeared to do literally nothing during the 2026-12-10 troubleshooting).
+
+The frame has (at least) **three apps registered as selectable Home apps**:
+- **Home HQ** — the actual family dashboard. This is the one we want selected.
+- **Frameo** — a commercial digital-photo-frame app, almost certainly the Onn frame's
+  stock/built-in software. This is what's responsible for the generic placeholder/demo
+  photos content seen when the frame "reverts" — Frameo becoming the active Home app again is
+  the whole bug.
+- **Firefox Home** — Firefox's own optional home-screen replacement feature. Not used
+  deliberately; just happens to be installed/available as a side effect of Firefox being the
+  browser used to install Home HQ. Leave it alone.
+
+**The bug, in one sentence:** something about a full power loss (unplugging the frame, as
+opposed to e.g. the page's own 3am reload) sometimes resets Android's "Default home app"
+choice away from Home HQ back to Frameo, and the frame boots back into Frameo's placeholder
+content instead of the dashboard.
+
+**The fix (confirmed working 2026-12-10, no ADB/laptop needed):**
+1. Power the frame off and back on (unplug/replug) if it isn't already showing the wrong
+   content.
+2. If Frameo is the active Home app, it shows its own first-run/onboarding screen on boot: a
+   countdown ("Opening the Dashboard in Xs") pointing at a generic demo URL,
+   `https://home-dashboard.webos.workers.dev/` (this is *not* our dashboard — letting the
+   countdown run, or tapping "Open dashboard now," lands on a generic undecorated demo, the
+   same underlying Wes Bos template ours is forked from, just without any of the family's
+   data wired in). This screen also offers a few buttons: "Open dashboard now," "Android
+   settings," "Wifi settings," "Firefox." **Tap "Android settings"** — don't let the countdown
+   finish and don't tap "Firefox" (that attempted to open the Firefox app directly and froze
+   the frame solid, requiring another full power cycle to recover from — avoid it).
+3. In Android Settings: **Apps → Default apps → Home app**.
+4. Select **"Home HQ"** from the list (alongside Frameo and Firefox Home). This takes effect
+   immediately — the frame switches straight to the real dashboard, fullscreen, no further
+   reboot needed.
+- If a future power loss causes the same thing again, this is now a known ~2-minute fix. If it
+  starts happening often enough to be annoying, it may be worth investigating *why* Android's
+  default-home-app selection isn't sticking through a power cycle (a rooted-device quirk? a
+  Frameo update re-asserting itself as default? worth a web search on "Android default home app
+  reset after reboot" if it recurs) rather than just re-doing this fix forever.
 
 ### Caching — the single most important gotcha in this repo
 - **The frame's page almost never reloads itself.** `real-data.js`'s 5-minute timer only
@@ -161,6 +223,68 @@ conversation for the exact lines to use).
 ---
 
 ## Session Log
+
+### 2026-12-10 (resolved: frame showing placeholder content — real root cause found)
+- **This started as a continuation of a problem first reported 2026-12-09** ("frame needs to be
+  re-opened, showing placeholder content, unplug/replug doesn't fix it") and took most of a
+  week and several dead-end troubleshooting rounds to actually solve, mostly because the
+  starting assumption — this repo's own prior notes, saying the dashboard runs in a
+  "WebView Browser Tester" browser app, kiosk-ified via a JS `requestFullscreen()` tap-trigger
+  — was **wrong**, or at least no longer matched reality, and nobody questioned it until it
+  stopped producing results. Writing up what actually happened in detail, including the dead
+  ends, since the same wrong assumption could easily resurface and waste time again otherwise.
+- **2026-12-09**: user reported the frame showing placeholder content, power-cycling didn't
+  help. Without device access, walked through the old (wrong) mental model: assumed the issue
+  was a WebView Browser Tester app config problem, talked through ADB as a way to see the
+  screen remotely. User didn't remember the frame's on-screen navigation well enough to
+  self-serve, and ADB wasn't actually used yet at this point — session paused here.
+- **2026-12-10, early**: user got back into what they described as "WebView Browser Tester"
+  themselves and loaded the real dashboard URL manually — so far still consistent with the old
+  model. Confirmed the URL loaded the actual dashboard content correctly.
+- **2026-12-10, fullscreen troubleshooting (dead end)**: dashboard was loading but with a
+  visible browser address bar, not fullscreen/edge-to-edge. Based on the (wrong) WebView
+  Browser Tester model, tried: (1) tapping the screen to trigger the existing
+  `requestFullscreen()` call in `js/main.js` — user reported **nothing visible happened at
+  all**; (2) checking the app's own in-app menu for a fullscreen/immersive toggle — none found;
+  (3) suggested "Add to Home Screen" as a fix — **user correctly pushed back that this wasn't
+  needed at original setup or the last time this happened a few days prior**, which was the
+  first real signal the WebView Browser Tester model was wrong, not just incomplete; (4) ruled
+  out `js/sleep.js`'s idle overlay as the culprit (checked its schedule — frame was in an awake
+  window at the time, overlay would've been closed/non-interactive); (5) attempted to drive
+  ADB screenshots remotely via this session's device bridge — **learned the bridge's
+  `device_bash` runs in a sandboxed Linux VM with no real access to the bound Windows laptop's
+  actual hardware/USB/ADB**, not a shell on the real machine as assumed; backed out of that
+  entirely once the tool's own error message clarified this. (6) User separately reported the
+  laptop had stopped recognizing the frame over USB at all, closing off the ADB path anyway.
+- **2026-12-10, the actual breakthrough**: told to try on-device-only steps (force-close/reopen
+  the app, check Android's own per-app settings, try a long-press). User power-cycled the frame
+  once more and this time **actually read what was on screen instead of us both assuming it was
+  still "WebView Browser Tester"**: a completely different screen — a countdown ("Opening the
+  Dashboard in Xs") pointed at `https://home-dashboard.webos.workers.dev/` (a generic demo, not
+  our dashboard), with buttons "Open dashboard now," "Android settings," "Wifi settings,"
+  "Firefox." This was the first real evidence that an entirely different piece of
+  software — not a browser at all — owns the boot sequence. (Tapping "Firefox" on an earlier
+  pass had frozen the frame solid, requiring yet another power cycle — avoid that button.)
+  Tapping **"Android settings"** led to genuine Android Settings. From there: Apps → Default
+  apps → Home app listed three choices — **Frameo**, **Firefox Home**, and **Home HQ**. Frameo
+  is a commercial digital-photo-frame app (almost certainly the Onn's stock software — this is
+  what the "placeholder content" actually was/is). "Home HQ" is literally the `name` field in
+  this repo's own `manifest.json` — i.e. the dashboard really had been installed as a proper
+  Android app via "Add to Home Screen" at some point during original setup (likely via
+  Firefox, which explains why Firefox Home is also in that list as a side effect), and Android
+  was simply defaulting back to Frameo after power loss instead of staying on Home HQ.
+  **Selecting "Home HQ" from that list fixed it immediately** — dashboard, fullscreen, no
+  browser chrome, no reboot needed.
+- **Corrected `FRAME_NOTES.md`'s "Physical frame" section and `BACKLOG.md`** to replace the
+  wrong WebView Browser Tester model with the real one (see "How the frame actually boots /
+  displays the dashboard" above) and logged the confirmed fix as a Done item in `BACKLOG.md`,
+  including the two things to avoid (the generic demo URL, and the Firefox button that froze
+  it). **Lesson for next time a physical-frame issue won't resolve the expected way**: check
+  whether the actual on-screen behavior still matches what's documented here *before* spending
+  more effort refining troubleshooting steps built on that documentation — in this case, the
+  first sign Something Was Off (user pushing back that "Add to Home Screen" wasn't needed
+  before) should have prompted questioning the whole model immediately, rather than continuing
+  to patch around it for two more rounds.
 
 ### 2026-12-06 afternoon (recipe ingredient scaling)
 - **Added temporary ingredient-quantity scaling to the Meals view** (`js/views/meals.js`,
