@@ -96,6 +96,58 @@ content instead of the dashboard.
   Frameo update re-asserting itself as default? worth a web search on "Android default home app
   reset after reboot" if it recurs) rather than just re-doing this fix forever.
 
+### Home HQ's built-in admin menu (found 2026-12-10)
+**A two-finger long-hold anywhere on the dashboard brings up a native menu** (not a web page
+element — this is part of whatever wraps the dashboard as an installed app) titled "Home HQ"
+with five options:
+- **Open launcher** — presumably invokes Android's own launcher/app-picker directly. Not yet
+  tested as a recovery path for the Frameo-takeover issue above (and it may not even help with
+  that specific problem, since this menu is almost certainly only reachable while Home HQ is
+  already the foreground app — if Frameo has already taken over, Home HQ isn't on screen to
+  long-press in the first place). Worth testing what this actually does next time someone's at
+  the frame with nothing urgent broken.
+- **Android settings** / **Wifi settings** — direct shortcuts into OS settings, same
+  destination as the "Android settings" button on Frameo's own onboarding screen.
+- **Reload dashboard** — almost certainly triggers the same `location.reload()` used by the
+  3am auto-reload in `js/app.js` (see below), but on demand. Useful for forcing a fresh code
+  deploy to actually reach the frame without waiting for 3am or power-cycling it.
+- **Sleep now** — this is `App.sleepNow()` from `js/sleep.js`, previously documented as only
+  reachable via a 900ms long-press on the rail clock (`App.hold(App.$('#railClock'), 900, ...)`)
+  — so there are now two independent ways to trigger it.
+
+This confirms the dashboard is wrapped by *something* more deliberate than a bare "Add to Home
+Screen" WebAPK — a plain installed PWA wouldn't have a custom native gesture menu like this.
+Exactly what that wrapper is (a kiosk-browser APK configured with this URL + a custom menu, as
+opposed to a stock Android WebAPK) isn't nailed down yet; if it ever needs changing, that's the
+thing to go hunting for the name/settings of, not a generic browser.
+
+### Open question: does the frame reboot nightly, and is that why Frameo takes back over?
+Raised 2026-12-10, not yet resolved. The user has observed the frame landing back on Frameo's
+placeholder content specifically **most/every morning around 2-3am**, which is suspicious
+timing — but don't conflate this with our own `RELOAD_HOUR = 3` daily page reload (below): that
+is a plain in-page `location.reload()`, with no OS-level effect, and shouldn't by itself be
+able to change Android's default-home-app setting. If the frame really is reverting on a
+schedule rather than just "sometimes after power loss," the more likely explanation is a
+genuine Android **device reboot** at that hour (from a separate, not-yet-found cause — e.g. a
+vendor/kiosk-mode scheduled restart, or Frameo re-asserting default-launcher status via its own
+background logic), not our code.
+- Checked 2026-12-10: Settings → About tablet has no visible uptime/last-boot-time field, and
+  the laptop wasn't recognizing the frame over USB at the time, so `adb shell uptime` (which
+  would give a definitive answer) couldn't be tried either. Genuinely unresolved.
+- **Next time this comes up**, the fastest ways to actually settle it, in order of ease:
+  1. If ADB is working, `adb shell uptime` — directly answers "has this rebooted recently."
+  2. Check Settings for anything like "Scheduled power on/off," "Auto restart," or similar
+     (common on kiosk/signage-oriented Android devices/launchers) — not checked yet as of
+     2026-12-10.
+  3. Simple empirical tracking: check the frame first thing each morning for several days in a
+     row and note Home HQ vs. Frameo — if it's landing on Frameo *every single morning*, a
+     schedule is far more likely than "occasionally after an unrelated event."
+- If a real nightly OS reboot *is* found and traced back to something we control (e.g. a kiosk
+  setting that was enabled during original rooting/setup), it's probably safe to just turn it
+  off — our own `RELOAD_HOUR = 3` reload already covers "make sure fresh code reaches the
+  frame daily" on its own, so a separate full device reboot isn't actually buying us anything,
+  only risking this exact Frameo-takeover side effect.
+
 ### Caching — the single most important gotcha in this repo
 - **The frame's page almost never reloads itself.** `real-data.js`'s 5-minute timer only
   re-fetches `data/dashboard.json` (which has its own automatic cache-bust via a `?t=timestamp`
