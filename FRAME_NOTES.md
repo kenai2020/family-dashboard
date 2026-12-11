@@ -148,6 +148,36 @@ background logic), not our code.
   frame daily" on its own, so a separate full device reboot isn't actually buying us anything,
   only risking this exact Frameo-takeover side effect.
 
+### Planned fix: disable Frameo so it can't be re-selected at all (not yet done)
+Raised 2026-12-11. Rather than continuing to manually re-select "Home HQ" after every
+reversion, the cleaner fix is to **remove Frameo as a candidate entirely** — if it can't be
+launched as a Home app at all, there's nothing for Android to fall back to, and the whole bug
+class (whatever is actually causing the default-home-app reset) becomes moot rather than
+something to notice-and-fix after the fact.
+- Since the frame is rooted and ADB is already set up on the user's Windows laptop, the plan is
+  a one-time command: `adb shell pm disable-user --user 0 <frameo-package-name>`.
+  `disable-user` rather than `uninstall` so it's reversible if Frameo ever turns out to be
+  wanted again.
+- **Blocked on, as of 2026-12-11:**
+  1. **Confirming Frameo isn't actually used for anything** (e.g. receiving photos from family
+     members via the Frameo app/service) — asked the user directly, they didn't answer this
+     yet (asked to log the plan instead). Don't actually run the disable command until this is
+     confirmed — disabling it blind risks losing a feature someone's relying on, for a problem
+     that's merely annoying, not urgent.
+  2. **ADB access** — the frame needs to be connected to the Windows laptop and recognized
+     again (last known state 2026-12-10: the laptop had stopped recognizing it over USB).
+  3. **Frameo's exact package name** isn't recorded yet — find it first via
+     `adb shell pm list packages | grep -i frame` (or similar) once ADB is working, before
+     running the disable command.
+- **Fallback option if Frameo needs to stay installed/usable**: a boot-time script that
+  force-reasserts Home HQ as the default home app on every boot, e.g. via
+  `pm set-home-activity <Home HQ package>/<activity>` or (newer Android)
+  `cmd role add-role-holder android.app.role.HOME <Home HQ package>`, run automatically after
+  boot completes (how exactly depends on the root method used on this device — not yet
+  confirmed, e.g. Magisk vs. something else — would need checking at the same time). More
+  moving parts than just disabling Frameo, so only worth doing if Frameo turns out to be needed.
+- See `BACKLOG.md` for the tracked open item.
+
 ### Caching — the single most important gotcha in this repo
 - **The frame's page almost never reloads itself.** `real-data.js`'s 5-minute timer only
   re-fetches `data/dashboard.json` (which has its own automatic cache-bust via a `?t=timestamp`
