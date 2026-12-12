@@ -321,6 +321,57 @@ conversation for the exact lines to use).
 
 ## Session Log
 
+### 2026-12-12 (added a Christmas countdown takeover)
+- New feature request: a full-screen "days until Christmas" countdown, cute and animated,
+  modeled on the existing birthday takeover (`js/birthday.js`), shown during idle moments.
+- Started with a sample first: built a standalone Design-artifact mockup (five representative
+  days) at the dashboard's real 1280x800 size, using the project's actual fonts and color
+  tokens, so the user could react to the direction before anything touched the real repo. They
+  confirmed the look.
+- Two scope decisions from the user once they'd seen the sample:
+  1. Only build real per-day art for **today (2026-12-12) through Christmas (2026-12-25)** — the
+     days actually left this year — rather than the whole month. `js/xmas.js`'s `XMAS_DAYS`
+     lookup only has those 14 entries; a date outside that range (before Dec 12 or after Dec 25,
+     or outside December entirely) means the feature just does nothing. Extend the lookup for
+     next December when the time comes.
+  2. Keep it exactly as simple as the birthday takeover — idle-triggered, tap-to-dismiss,
+     reopens next idle stretch — rather than trying to tie it into the sleep-overlay schedule
+     (the original ask was "show during the daytime sleep hours," but wiring that in would have
+     meant splitting `js/sleep.js`'s awake/asleep windows into a day/night distinction it doesn't
+     have today). Practical effect: it shows whenever the dashboard sits idle ~45s while the
+     screen is actually lit/awake — not as a replacement for the plain black "asleep" screen.
+     Added a guard so it won't even try to open while the sleep overlay or a sheet is already up.
+- Built `js/xmas.js`: a `XMAS_DAYS` lookup (bg color, ink color, countdown number, label, 3 icon
+  keys, caption, confetti flag for day 25 only) plus a small library of ~16 inline-SVG icons
+  (ornament, string lights, snowflake, gingerbread person, candy cane, icicle, stocking, knit
+  hat, snowman, moon, star, tree, gift, bell, wreath, mug, book, pinecone) reused in different
+  3-icon combinations across the 14 days so each day feels distinct without needing 42 wholly
+  unique drawings. Added the matching CSS section to `css/base.css` right after the birthday
+  takeover's. Reused the existing `.tk-confetti` class/keyframe for Christmas Day's confetti
+  rather than duplicating it.
+- Added a small mutual guard between `birthday.js` and `xmas.js`: both now check
+  `!layer.classList.contains('is-open')` before opening, so they don't stomp on each other over
+  the shared `#takeover` element on the rare day a birthday falls during December. Low-risk,
+  one-line addition to `birthday.js`'s existing idle check.
+- Added `App.xmasPreview()` as a manual trigger for testing (same idea as sleep.js's
+  `App.sleepNow()`) — pulls up today's countdown screen on demand from the console instead of
+  waiting out the idle timer.
+- **QA caught real icon bugs before anything shipped**: a local Playwright script forced the
+  takeover open day-by-day (monkeypatching `Date` to walk through Dec 12-25) and screenshotted
+  each one. The candy cane, mitten, and wreath icons all looked wrong on the first pass (the
+  mitten in particular read as a running stick figure/dinosaur, not a mitten) — redrawn, and the
+  mitten/scarf pairing was replaced outright with a knit hat + snowman (simpler primitives,
+  much more reliably recognizable at ~68px than the hand-drawn mitten/scarf paths were). Also
+  swapped a couple of stray "--" in user-facing captions for real em dashes, matching how the
+  rest of the dashboard's visible text is written (code comments still use "--", which is fine).
+- Bumped the cache-buster (`CB` in `js/main.js`, matching `?v=` in `index.html`) to `v=55`.
+  Committed and pushed.
+- **Not yet done**: confirming on the real frame that (a) Instrument Serif/Archivo actually load
+  (this session's sandbox couldn't reach Google Fonts to check, fell back to a generic serif in
+  screenshots — should be fine with real internet access, but worth eyeballing), and (b) the
+  snow/icon-float animations run smoothly given the frame's WebView has already shown slower
+  event timing than expected (see the Countdown rail-button entry below).
+
 ### 2026-12-12 (Countdown short-tap bug: reproduction attempt + fix applied, pending on-device test)
 - Picked back up the previously-logged "left-rail Countdown button: short tap closes the sheet
   instead of keeping it open" bug (reported 2026-12-06, not fixed at the time — see the
