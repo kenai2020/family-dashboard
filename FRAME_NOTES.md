@@ -272,6 +272,21 @@ this. Known gotcha: `js/real-data.js` builds `window.DATA` field-by-field from
 dashboard.json must also be explicitly added in real-data.js, or it's silently dropped.**
 (`usualsByStore` hit this exact bug on 2026-12-05.)
 
+**Second gotcha, found 2026-12-12: catalog/usuals changes never retroactively fix items already
+on the list.** The grocery list's actual items live in the frame's own `localStorage`
+(`js/real-data.js`'s `GroceryList.save()`/`writeGroceries()`), completely separate from this
+repo's `dashboard.json`. `js/views/shopping.js`'s `add()` first checks whether an item with that
+name is *already* on the list (`find()`, by name only) — if so, it just bumps its quantity and
+never re-reads the catalog, so whatever `store`/`cat` it already has stays frozen in place. This
+means changing a catalog entry's default store/category (or moving an item between
+`usualsByStore` lists) only affects items added *after* the change — anything already sitting on
+the list keeps its old assignment forever, with no automatic migration. Bit us 2026-12-06 →
+2026-12-12: fixed Diet Mt. Dew's catalog entry to default to Walmart, but it kept showing under
+Other anyway, because an instance of it had been added to the list *before* the fix and was just
+having its quantity bumped by every subsequent Usuals tap. **Fix for this class of problem:**
+find and clear/check-off the existing stale item on the actual list once, then re-add it fresh —
+there's no code bug to chase, just a one-time manual cleanup needed per affected item.
+
 ### Known open issues
 - **Calendar "Today" view: long event titles overflow on the physical frame** but not on
   GitHub Pages/a normal browser. CSS hardening was added as a defensive measure but did not
