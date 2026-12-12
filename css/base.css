@@ -313,6 +313,39 @@ button.card:active, .h-hero:active, .h-photo:active { transform: scale(.985); }
 .tk-btn--light { background: rgba(255, 255, 255, .18); }
 .tk-btn--light.tk-btn--solid { background: #fff; color: var(--alert); }
 
+/* ---------------------------------------------------------------- Christmas countdown takeover */
+/* Same shape as the birthday takeover above (see js/xmas.js) -- shown over everything during idle
+   moments on a day in js/xmas.js's XMAS_DAYS, tap anywhere closes it, reopens next idle stretch.
+   Pure-CSS looping animations only, safe to run all day. */
+.takeover--xmas { overflow: hidden; }
+.tk-xmas-fx { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+.xm-flake {
+  position: absolute; top: -6%; border-radius: 50%; background: rgba(255, 255, 255, .9);
+  animation-name: xmas-flake-fall; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+@keyframes xmas-flake-fall {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(22px, 52vh); }
+  100% { transform: translate(-10px, 112vh); }
+}
+.tk-xmas-msg {
+  position: relative; z-index: 2; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  gap: 20px; padding: 40px;
+}
+.tk-xmas-num { font-size: 180px; line-height: .82; margin: 0; text-shadow: 0 6px 30px rgba(0, 0, 0, .18); }
+.tk-xmas-label { font-size: 22px; font-weight: 800; font-stretch: 85%; letter-spacing: .16em; text-transform: uppercase; opacity: .85; margin-top: -10px; }
+.tk-xmas-icons { display: flex; gap: 36px; align-items: flex-end; justify-content: center; }
+.tk-xmas-icon {
+  width: 96px; height: 96px; display: flex; align-items: center; justify-content: center;
+  animation: xmas-icon-float 3.6s ease-in-out infinite;
+}
+.tk-xmas-icon:nth-child(2) { animation-delay: .4s; }
+.tk-xmas-icon:nth-child(3) { animation-delay: .8s; }
+.tk-xmas-icon svg { width: 68px; height: 68px; }
+@keyframes xmas-icon-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(-3deg); } }
+.tk-xmas-caption { font-size: 32px; line-height: 1.1; max-width: 760px; opacity: .95; }
+
 
 /* ---------------------------------------------------------------- demo drawer */
 .demo { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 90; pointer-events: none; }

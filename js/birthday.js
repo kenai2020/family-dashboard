@@ -96,7 +96,11 @@
   App.on('second', function () {
     if (isOpen) return; // don't keep counting once it's already showing
     idleSec++;
-    if (idleSec >= IDLE_SECONDS && bday && !document.querySelector('.sheet-layer.is-open')) open();
+    // The extra !layer.classList.contains('is-open') check (beyond this module's own isOpen flag
+    // above) guards against stomping on another takeover that's using the same shared #takeover
+    // element right now -- e.g. xmas.js's countdown screen (see js/xmas.js) on the rare day a
+    // birthday falls during December.
+    if (idleSec >= IDLE_SECONDS && bday && !layer.classList.contains('is-open') && !document.querySelector('.sheet-layer.is-open')) open();
   });
   document.addEventListener('pointerdown', function () { idleSec = 0; }, true);
 
