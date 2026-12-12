@@ -321,6 +321,56 @@ conversation for the exact lines to use).
 
 ## Session Log
 
+### 2026-12-12 (Countdown short-tap bug: reproduction attempt + fix applied, pending on-device test)
+- Picked back up the previously-logged "left-rail Countdown button: short tap closes the sheet
+  instead of keeping it open" bug (reported 2026-12-06, not fixed at the time — see the
+  2026-12-06 entries below for the original report and the first, mistaken root-cause guess).
+- **Also fixed, earlier in this same session**: the Diet Mt. Dew / Walmart categorization issue
+  recurred — turned out to be a genuinely different cause than the 2026-12-06 catalog fix. See
+  the "Second gotcha" note under the Shopping tab section above: the catalog entry was already
+  correct, but a Diet Mt. Dew item added to the list *before* that fix was sitting in the frame's
+  own `localStorage` with the old (wrong) store baked in, and `shopping.js`'s `add()` only reads
+  the catalog for brand-new items, never re-checks it for one already on the list. Fix was just
+  manually clearing/re-adding the stale item — no code change needed. User confirmed: "That
+  fixed it."
+- **Countdown bug investigation**: re-read `App.sheet` in `js/app.js` and the rail's
+  `pointerdown`/`click` handlers again — nothing new found by inspection alone (this had already
+  been looked at once, see 2026-12-06 below). This time, built an actual reproduction instead of
+  just re-reading code: a Playwright script (`/tmp/test_countdown.js`, scratch, not committed)
+  that opens the dashboard in a touch-enabled browser context and does a real
+  `page.touchscreen.tap()` on the Countdown rail button, with every `pointerdown`/`touchstart`/
+  `touchend`/`pointerup`/`click` event logged with a timestamp, and the sheet's `is-open` class
+  polled every 10ms for a second afterward.
+- **Result**: confirmed the trailing synthetic `click` event really does land on `.sheet-scrim`
+  (not back on the rail button) — about 36ms after `pointerdown`, exactly the race the code
+  comment above the `setTimeout` describes. But in this simulated run, the sheet **stayed open**
+  the whole time (`close()` was never invoked) — the opposite of what happens on the real frame.
+  That means the local/headless browser's touch-to-click dispatch timing doesn't match the real
+  device's; the deferred listener in this test was evidently either attached in time, or the
+  close didn't fire for some other reason specific to the simulation. Either way, it confirms the
+  race is real without pinning down the real device's exact timing — concluded further
+  code-reading or local-only testing wouldn't get further without actual on-device telemetry,
+  which isn't available in this environment.
+- Checked for existing standard tap-delay mitigations before concluding this was a timing issue
+  rather than something else: `touch-action: manipulation` is already set globally on `body` in
+  `css/base.css`, and `user-scalable=no` is already set in `index.html`'s viewport meta tag. Both
+  present, bug still reported on-device — consistent with this specific WebView just not fully
+  honoring one of those, or having extra dispatch latency past what they guard against.
+- **Fix applied** (low-risk, reversible, doesn't require knowing the exact real-device timing):
+  widened `App.sheet`'s scrim-click-listener defer in `js/app.js` from `setTimeout(fn, 0)` to
+  `setTimeout(fn, 350)`. 350ms is comfortably past normal trailing-click arrival on slower
+  hardware, while still being imperceptible to someone deliberately tapping the scrim to dismiss
+  the sheet (human reaction time to decide-then-tap again is normally well over 300ms). Bumped
+  the cache-buster (`CB` in `js/main.js`, matching `?v=` query param in `index.html`) from `v=53`
+  to `v=54` per this project's convention, so the frame picks up the change on its next load.
+  Committed and pushed.
+- **Not yet done**: testing an actual short tap on the Countdown button on the physical frame to
+  confirm the sheet now stays open. This is a "best available fix given the evidence," not a
+  confirmed-working one yet — if 350ms still isn't enough margin on-device, the next step would
+  be to push the delay higher still (there's a lot of room before it becomes noticeable), or to
+  add temporary on-screen/console timestamp logging to actually capture the real device's timing
+  directly, since local simulation has now been tried and shown not to match it.
+
 ### 2026-12-10 (resolved: frame showing placeholder content — real root cause found)
 - **This started as a continuation of a problem first reported 2026-12-09** ("frame needs to be
   re-opened, showing placeholder content, unplug/replug doesn't fix it") and took most of a
