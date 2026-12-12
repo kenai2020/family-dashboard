@@ -268,17 +268,20 @@
       layer.innerHTML = '';
     }
     App.closeSheet = close;
-    // Deferred by a tick on purpose: a sheet opened from a pointerdown handler (e.g. the rail's
-    // Countdown button) builds this scrim while the same physical tap is still in flight -- the
-    // browser's trailing synthetic "click" for that tap lands right after, and by then the scrim
-    // is sitting on top of wherever the finger was, which would immediately close the sheet that
-    // pointerdown just opened. Binding on the next tick lets that trailing click pass through
-    // harmlessly (listener isn't attached yet); any later, genuine tap on the scrim still closes
-    // it normally once this runs.
+    // Deferred on purpose: a sheet opened from a pointerdown handler (e.g. the rail's Countdown
+    // button) builds this scrim while the same physical tap is still in flight -- the browser's
+    // trailing synthetic "click" for that tap lands right after, and by then the scrim is sitting
+    // on top of wherever the finger was, which would immediately close the sheet that pointerdown
+    // just opened. Binding the close listener late lets that trailing click pass through harmlessly
+    // (listener isn't attached yet); any later, genuine tap on the scrim still closes it normally
+    // once this runs. The delay used to be 0ms (next tick), which is enough on fast/modern devices
+    // but on the frame's slower WebView the trailing click can still arrive after that -- closing
+    // the sheet instantly on what was meant to be a normal short tap. 350ms gives real hardware a
+    // comfortable margin while staying well under normal human reaction time for a deliberate tap.
     setTimeout(function () {
       var scrim = layer.querySelector('.sheet-scrim');
       if (scrim) scrim.addEventListener('click', close);
-    }, 0);
+    }, 350);
     App.$$('[data-close]', layer).forEach(function (b) { b.addEventListener('click', close); });
     if (opts.onMount) opts.onMount(layer.querySelector('.sheet'), close);
     return close;
