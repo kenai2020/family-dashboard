@@ -3,6 +3,12 @@
 .meals-seg { flex: none; }
 .meals-body { flex: 1; min-height: 0; overflow-y: auto; }
 
+/* week nav -- prev/next + range label above the week bar, same icon-btn pattern as Calendar's
+   own header, so you can step to next week (or back) instead of being stuck on this one. */
+.mw-weeknav { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.mw-weeklabel { flex: 1; text-align: center; }
+.mw-weeklabel .serif { font-size: 26px; line-height: 1.1; }
+
 /* week bar */
 .mw-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 18px; }
 .mw-day {

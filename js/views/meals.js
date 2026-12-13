@@ -4,8 +4,10 @@
 // by design, so you only grab what you don't already have.
 //
 // Two tabs, like a .seg toggle: "This week" (a 7-day bar + the day's planned recipe) and
-// "Recipes" (a scrollable list you assign onto a day). The week is always THIS calendar week
-// (Mon start), so it rolls over on its own -- no manual reset needed.
+// "Recipes" (a scrollable list you assign onto a day). "This week" defaults to the current
+// calendar week (Mon start) and rolls over on its own, but a prev/next nav lets you step to
+// next week (or back) to plan ahead -- see V.weekOffset, startOfWeek(), and the data-week-nav /
+// data-week-today handlers below.
 //
 // D.meal_plan is date-keyed ("YYYY-MM-DD" -> an ARRAY of items, since a day can hold more than
 // one thing -- "chicken, potatoes, salad, zucchini" is four items on one day, not one). Same idea
@@ -19,6 +21,12 @@
   // day with several things planned stays scannable instead of a wall of ingredients/steps.
   var D = window.DATA, V = {
     el: null, tab: 'week', day: null, assignTarget: null, expanded: {},
+    // Which week the "This week" pane is showing, relative to the current calendar week (0 =
+    // this week, 1 = next week, -1 = last week, ...). Persists across tab switches within a
+    // session (same idea as calendar.js's own V.date) so hopping to Recipes to assign something
+    // onto the week you're looking at doesn't silently snap back to the current week; the "This
+    // week" button (shown whenever this isn't 0) jumps straight back.
+    weekOffset: 0,
     // Recipes-tab filtering: course/mealType/cuisine are chip facets (OR within a facet, AND
     // across facets); q is a free-text search over title/mainIngredients/ingredients, applied
     // directly to rendered cards (see applySearchVisibility) rather than through paint(), so
@@ -43,16 +51,18 @@
 
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
   function dkey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-  // Monday-of-this-week at local midnight.
+  // Monday-of-the-viewed-week at local midnight (V.weekOffset weeks from this calendar week).
   function startOfWeek() {
     var n = App.now();
     var d = new Date(n.getFullYear(), n.getMonth(), n.getDate());
-    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + V.weekOffset * 7);
     return d;
   }
   function dateForDay(i) { var d = new Date(startOfWeek()); d.setDate(d.getDate() + i); return d; }
   function todayIdx() { return (App.now().getDay() + 6) % 7; }
-  function selectedDay() { return V.day == null ? todayIdx() : V.day; }
+  // Only meaningful when actually viewing this calendar week -- a future/past week has no "today"
+  // to default to, so those start on Monday instead.
+  function selectedDay() { return V.day != null ? V.day : (V.weekOffset === 0 ? todayIdx() : 0); }
   function recipeById(id) { return D.recipes.filter(function (r) { return r.id === id; })[0]; }
 
   // ------------------------------------------------------------ shopping-list hookup
@@ -245,10 +255,24 @@
   }
 
   // ------------------------------------------------------------ "This week" tab
+  // Prev/next week nav, same pattern as Calendar's header (icon-btn + data-nav, plus a "This
+  // week" jump-back button that only shows once you've actually navigated away from it).
+  function weekNavHTML() {
+    var mon = dateForDay(0), sun = dateForDay(6);
+    var kicker = V.weekOffset === 0 ? 'This week' : V.weekOffset === 1 ? 'Next week' : V.weekOffset === -1 ? 'Last week' :
+      (V.weekOffset > 0 ? V.weekOffset + ' weeks ahead' : Math.abs(V.weekOffset) + ' weeks ago');
+    return '<div class="mw-weeknav">' +
+      '<button class="icon-btn" data-week-nav="-1" aria-label="Previous week">' + App.icon('left', 22) + '</button>' +
+      '<div class="mw-weeklabel"><div class="serif">' + App.fmt.monthShort(mon) + ' ' + mon.getDate() + ' <i>–</i> ' + App.fmt.monthShort(sun) + ' ' + sun.getDate() + '</div>' +
+      '<div class="label">' + kicker + '</div></div>' +
+      '<button class="icon-btn" data-week-nav="1" aria-label="Next week">' + App.icon('right', 22) + '</button>' +
+      (V.weekOffset !== 0 ? '<button class="btn btn--ghost" data-week-today>This week</button>' : '') +
+      '</div>';
+  }
   function weekbarHTML() {
     return [0, 1, 2, 3, 4, 5, 6].map(function (i) {
       var d = dateForDay(i), key = dkey(d), n = dayItems(key).length;
-      return '<button class="mw-day' + (i === todayIdx() ? ' is-today' : '') + (i === selectedDay() ? ' is-sel' : '') + '" data-day="' + i + '">' +
+      return '<button class="mw-day' + (V.weekOffset === 0 && i === todayIdx() ? ' is-today' : '') + (i === selectedDay() ? ' is-sel' : '') + '" data-day="' + i + '">' +
         '<span class="mw-dow">' + DOW[i] + '</span><span class="mw-date num">' + d.getDate() + '</span>' +
         (n ? '<i class="mw-dot"></i>' : '') + '</button>';
     }).join('');
@@ -403,7 +427,7 @@
       '<button data-tab="recipes" class="' + (V.tab === 'recipes' ? 'is-on' : '') + '">Recipes<span class="num">' + D.recipes.length + '</span></button>' +
       '</div>';
     el.querySelector('.meals-body').innerHTML = V.tab === 'week'
-      ? '<div class="mw-bar">' + weekbarHTML() + '</div><div class="mw-pane">' + dayPaneHTML(selectedDay()) + '</div>'
+      ? weekNavHTML() + '<div class="mw-bar">' + weekbarHTML() + '</div><div class="mw-pane">' + dayPaneHTML(selectedDay()) + '</div>'
       : recipesTabHTML();
     if (V.tab === 'recipes') applySearchVisibility();
   }
@@ -449,6 +473,8 @@
     var t;
     if ((t = e.target.closest('[data-tab]'))) { V.tab = t.dataset.tab; paint(); return; }
     if ((t = e.target.closest('[data-day]'))) { V.day = +t.dataset.day; paint(); return; }
+    if ((t = e.target.closest('[data-week-nav]'))) { V.weekOffset += +t.dataset.weekNav; V.day = null; paint(); return; }
+    if ((t = e.target.closest('[data-week-today]'))) { V.weekOffset = 0; V.day = null; paint(); return; }
     if ((t = e.target.closest('[data-choose]'))) { V.assignTarget = t.dataset.choose; V.tab = 'recipes'; paint(); return; }
     if ((t = e.target.closest('[data-toggle-item]'))) {
       var ek0 = t.dataset.toggleItem, wasOpen = !!V.expanded[ek0];
