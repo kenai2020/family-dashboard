@@ -1188,6 +1188,64 @@
         "parmesan",
         "cream"
       ]
+    },
+    {
+      "id": "rz239zi7",
+      "title": "Peruvian-Style Roast Chicken With Tangy Green Sauce",
+      "servings": 4,
+      "ingredients": [
+        "Chicken:",
+        "3 garlic cloves, finely chopped",
+        "1 tablespoon ground cumin",
+        "1 tablespoon olive oil",
+        "1 tablespoon paprika",
+        "½ teaspoon freshly ground black pepper",
+        "½ teaspoon dried oregano",
+        "1½ teaspoons kosher salt, divided",
+        "2 lemons",
+        "1 (4-4½ pound) whole chicken",
+        "Green Sauce:",
+        "1 cup (packed) cilantro leaves with tender stems",
+        "1–2 medium jalapeños, coarsely chopped",
+        "1 garlic clove, finely chopped",
+        "1 tablespoon extra-virgin olive oil",
+        "2½ teaspoons fresh lime juice",
+        "¼ teaspoon kosher salt",
+        "⅓ cup mayonnaise",
+        "Salad:",
+        "1 English hothouse or 2 Persian cucumbers, cubed",
+        "1 firm-ripe avocado, cubed",
+        "3 scallions, thinly sliced",
+        "1 tablespoon plus 1 teaspoon fresh lime juice",
+        "1 tablespoon extra-virgin olive oil",
+        "¾ teaspoon kosher salt",
+        "½ cup cilantro leaves with tender stems, coarsely chopped, plus more for serving"
+      ],
+      "instructions": [
+        "Preheat oven to 400°F. Mix garlic, cumin, oil, paprika, pepper, oregano, ½ tsp salt, and finely grated lemon zest in a bowl; quarter the zested lemon and set aside 2 quarters. Squeeze juice from the whole lemon and remaining 2 quarters to yield 2 Tbsp juice, and stir into the spice mixture.",
+        "Spatchcock the chicken: place it breast side down, cut along both sides of the backbone with kitchen shears, remove the backbone (reserve for stock), turn breast side up, and press down on the breastbone until it cracks and the chicken lies as flat as possible. Pat dry with paper towels, rub all over with the 2 reserved lemon quarters, squeeze juice over the bird, then rub the skin with the rinds.",
+        "Loosen the skin from the breasts and thighs without tearing it. Gently spread 2 heaping Tbsp of the spice mixture under the skin (reserve the rest), then season the chicken all over with the remaining 1 tsp salt. Transfer to a roasting pan or large skillet, spread flat, skin side up.",
+        "Roast 20 minutes, then brush with the spice mixture and pan juices. Continue roasting, basting with spice mixture and pan juices every 20 minutes, until the juices run clear or a thermometer in the thickest part of the thigh reads 165°F, 50-60 minutes total.",
+        "Transfer the chicken to a cutting board and let rest 15 minutes, reserving the pan juices.",
+        "For the green sauce: purée cilantro, jalapeños, garlic, oil, lime juice, and salt in a blender until combined. Add mayonnaise and purée until well blended. Transfer to a bowl, cover, and chill until ready to use.",
+        "For the salad: gently toss cucumbers, avocado, scallions, lime juice, oil, salt, and ½ cup cilantro in a bowl. Sprinkle with more cilantro.",
+        "Carve the chicken and transfer to a platter; baste with reserved pan juices. Serve with the green sauce and salad alongside."
+      ],
+      "from": "Heather",
+      "added": "2026-12-15",
+      "course": [
+        "main"
+      ],
+      "mealType": [
+        "dinner"
+      ],
+      "cuisine": "Other",
+      "mainIngredients": [
+        "chicken",
+        "cilantro",
+        "avocado",
+        "lime"
+      ]
     }
   ],
   "meal_plan": {},
