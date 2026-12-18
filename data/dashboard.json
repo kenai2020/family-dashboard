@@ -36,16 +36,6 @@
   },
   "events": [
     {
-      "id": "rjtqha5012krha97asr3omc56s",
-      "title": "Pizza day",
-      "allDay": true,
-      "start": "2026-12-16T00:00:00",
-      "end": "2026-12-17T00:00:00",
-      "people": [
-        "kort"
-      ]
-    },
-    {
       "id": "9vf5jf8dtrktekh6ce9al13eqg",
       "title": "Seahawks at Eagles 🏈",
       "start": "2026-12-19T17:00:00",
