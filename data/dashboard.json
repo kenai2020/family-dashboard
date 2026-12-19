@@ -1236,6 +1236,41 @@
         "avocado",
         "lime"
       ]
+    },
+    {
+      "id": "r8jnlei5",
+      "title": "Thomas Keller's Roast Chicken (Poulet Rôti)",
+      "servings": 4,
+      "ingredients": [
+        "1 (2- to 3-pound) farm-raised chicken",
+        "kosher salt and freshly ground black pepper",
+        "2 teaspoons minced thyme (optional)",
+        "unsalted butter",
+        "Dijon mustard"
+      ],
+      "instructions": [
+        "Preheat the oven to 450°F. Rinse the chicken, then dry it very well with paper towels, inside and out.",
+        "Salt and pepper the cavity, then truss the bird so the wings and legs stay close to the body.",
+        "Salt the chicken with a uniform coating, about 1 tablespoon, and season to taste with pepper.",
+        "Place the chicken in a sauté pan or roasting pan and roast until done, 50 to 60 minutes, without basting.",
+        "Remove from the oven, add the thyme (if using) to the pan, baste the chicken with the pan juices and thyme, and let it rest for 15 minutes on a cutting board.",
+        "Remove the twine and carve the chicken: separate the wing joints, remove the legs and thighs, remove the backbone, and cut the breast down the middle. Slather the meat with fresh butter.",
+        "Serve with mustard on the side and, if you wish, a simple green salad."
+      ],
+      "from": "Heather",
+      "added": "2026-12-19",
+      "course": [
+        "main"
+      ],
+      "mealType": [
+        "dinner"
+      ],
+      "cuisine": "Other",
+      "mainIngredients": [
+        "chicken",
+        "butter",
+        "mustard"
+      ]
     }
   ],
   "meal_plan": {},
