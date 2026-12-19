@@ -135,9 +135,6 @@
       "end": "2027-01-02T00:00:00",
       "title": "New Year's Day",
       "people": [
-        "thomas",
-        "heather",
-        "kayla",
         "kort"
       ],
       "allDay": true
@@ -148,7 +145,7 @@
       "end": "2027-01-02T00:00:00",
       "title": "New Year's Day Holiday (Banks Co.)",
       "people": [
-        "kort"
+        "thomas"
       ],
       "allDay": true
     },
