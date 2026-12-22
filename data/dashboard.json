@@ -36,16 +36,6 @@
   },
   "events": [
     {
-      "id": "ea0d2n9n8nbvsin0po1osefm2s",
-      "start": "2026-12-20T16:25:00",
-      "end": "2026-12-20T19:25:00",
-      "title": "Cowboys at Rams 🏈",
-      "people": [
-        "thomas"
-      ],
-      "loc": "SoFi Stadium, Inglewood, CA"
-    },
-    {
       "id": "fb088d3l3pid7s3lvt6d2p4sf4",
       "start": "2026-12-21T00:00:00",
       "end": "2027-01-02T00:00:00",
@@ -254,6 +244,39 @@
       "end": "2027-02-16T00:00:00",
       "title": "Winter Break (Banks Co. Schools)",
       "people": [
+        "kort"
+      ],
+      "allDay": true
+    },
+    {
+      "id": "25ji79le6qd34gep8343gb4u1q",
+      "start": "2027-02-19T00:00:00",
+      "end": "2027-02-20T00:00:00",
+      "title": "Kona Ice at BCMS",
+      "people": [
+        "kort"
+      ],
+      "allDay": true
+    },
+    {
+      "id": "4i15vg4upasbat32fdi0gmnv61",
+      "start": "2027-02-19T00:00:00",
+      "end": "2027-02-20T00:00:00",
+      "title": "Kona Ice at BCMS",
+      "people": [
+        "kort"
+      ],
+      "allDay": true
+    },
+    {
+      "id": "7ff7h25h4u8unsslk6b5o4ajkp",
+      "start": "2027-02-19T00:00:00",
+      "end": "2027-02-20T00:00:00",
+      "title": "Kona Ice at BCMS",
+      "people": [
+        "thomas",
+        "heather",
+        "kayla",
         "kort"
       ],
       "allDay": true
