@@ -41,9 +41,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2026-12-21T00:00:00",
-      "end": "2027-01-02T00:00:00",
-      "allDay": true
+      "end": "2027-01-02T00:00:00"
     },
     {
       "id": "5n5u4d2nedjk1vq037t8fajqg0",
@@ -51,9 +51,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2026-12-24T00:00:00",
-      "end": "2026-12-25T00:00:00",
-      "allDay": true
+      "end": "2026-12-25T00:00:00"
     },
     {
       "id": "5jbpjshd70s18njsk1rjuacag8",
@@ -64,9 +64,9 @@
         "kayla",
         "kort"
       ],
+      "allDay": true,
       "start": "2026-12-25T00:00:00",
-      "end": "2026-12-26T00:00:00",
-      "allDay": true
+      "end": "2026-12-26T00:00:00"
     },
     {
       "id": "he6h92bgeascbivtud39r651so",
@@ -115,9 +115,9 @@
         "kayla",
         "kort"
       ],
+      "allDay": true,
       "start": "2026-12-31T00:00:00",
-      "end": "2027-01-01T00:00:00",
-      "allDay": true
+      "end": "2027-01-01T00:00:00"
     },
     {
       "id": "86pppt34ehb5jdimhjnge6vafs",
@@ -128,9 +128,9 @@
         "kayla",
         "kort"
       ],
+      "allDay": true,
       "start": "2027-01-01T00:00:00",
-      "end": "2027-01-02T00:00:00",
-      "allDay": true
+      "end": "2027-01-02T00:00:00"
     },
     {
       "id": "gg12r54gqbej3fbidolhibbjc8",
@@ -138,9 +138,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2027-01-01T00:00:00",
-      "end": "2027-01-02T00:00:00",
-      "allDay": true
+      "end": "2027-01-02T00:00:00"
     },
     {
       "id": "pujgifvme2ub0r0frcpmsmsem4",
@@ -177,9 +177,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2027-01-04T00:00:00",
-      "end": "2027-01-05T00:00:00",
-      "allDay": true
+      "end": "2027-01-05T00:00:00"
     },
     {
       "id": "j7d0jj08cr9rovuog73fuf280c",
@@ -206,9 +206,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2027-01-15T00:00:00",
-      "end": "2027-01-16T00:00:00",
-      "allDay": true
+      "end": "2027-01-16T00:00:00"
     },
     {
       "id": "1r6demguoksqvgjlsplachs808",
@@ -216,9 +216,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2027-01-18T00:00:00",
-      "end": "2027-01-19T00:00:00",
-      "allDay": true
+      "end": "2027-01-19T00:00:00"
     },
     {
       "id": "09f3r78dckej88lr3bp8gbutql",
@@ -244,9 +244,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2027-02-12T00:00:00",
-      "end": "2027-02-16T00:00:00",
-      "allDay": true
+      "end": "2027-02-16T00:00:00"
     },
     {
       "id": "25ji79le6qd34gep8343gb4u1q",
@@ -254,9 +254,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2027-02-19T00:00:00",
-      "end": "2027-02-20T00:00:00",
-      "allDay": true
+      "end": "2027-02-20T00:00:00"
     },
     {
       "id": "4i15vg4upasbat32fdi0gmnv61",
@@ -264,9 +264,9 @@
       "people": [
         "kort"
       ],
+      "allDay": true,
       "start": "2027-02-19T00:00:00",
-      "end": "2027-02-20T00:00:00",
-      "allDay": true
+      "end": "2027-02-20T00:00:00"
     },
     {
       "id": "7ff7h25h4u8unsslk6b5o4ajkp",
@@ -277,9 +277,9 @@
         "kayla",
         "kort"
       ],
+      "allDay": true,
       "start": "2027-02-19T00:00:00",
-      "end": "2027-02-20T00:00:00",
-      "allDay": true
+      "end": "2027-02-20T00:00:00"
     }
   ],
   "chores": [
