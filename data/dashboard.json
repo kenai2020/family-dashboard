@@ -39,34 +39,43 @@
       "id": "fb088d3l3pid7s3lvt6d2p4sf4",
       "start": "2026-12-21T00:00:00",
       "end": "2027-01-02T00:00:00",
-      "allDay": true,
       "title": "Christmas Holidays (Banks Co. Schools)",
       "people": [
         "kort"
-      ]
+      ],
+      "allDay": true
     },
     {
       "id": "5n5u4d2nedjk1vq037t8fajqg0",
       "start": "2026-12-24T00:00:00",
       "end": "2026-12-25T00:00:00",
-      "allDay": true,
       "title": "Christmas Eve",
       "people": [
         "kort"
+      ],
+      "allDay": true
+    },
+    {
+      "id": "1kmqsgnjplo1b01s3dkr6915r4",
+      "start": "2026-12-24T16:00:00",
+      "end": "2026-12-24T18:00:00",
+      "title": "Dinner with Mom",
+      "people": [
+        "thomas"
       ]
     },
     {
       "id": "5jbpjshd70s18njsk1rjuacag8",
       "start": "2026-12-25T00:00:00",
       "end": "2026-12-26T00:00:00",
-      "allDay": true,
       "title": "Christmas Day",
       "people": [
         "thomas",
         "heather",
         "kayla",
         "kort"
-      ]
+      ],
+      "allDay": true
     },
     {
       "id": "he6h92bgeascbivtud39r651so",
@@ -91,76 +100,76 @@
       "start": "2026-12-27T20:20:00",
       "end": "2026-12-27T23:20:00",
       "title": "Cowboys vs Jaguars 🏈",
-      "loc": "AT&T Stadium, Arlington, TX",
       "people": [
         "thomas"
-      ]
+      ],
+      "loc": "AT&T Stadium, Arlington, TX"
     },
     {
       "id": "tcmc2cfsfa2olu42lphej2scf0",
       "start": "2026-12-29T17:30:00",
       "end": "2026-12-29T21:00:00",
       "title": "Clemson Tigers vs Oklahoma State Cowboys (Pop-Tarts Bowl) 🏈",
-      "loc": "Camping World Stadium, Orlando, FL",
       "people": [
         "kort"
-      ]
+      ],
+      "loc": "Camping World Stadium, Orlando, FL"
     },
     {
       "id": "hosi14krp448o7qv8l2625pdk8",
       "start": "2026-12-31T00:00:00",
       "end": "2027-01-01T00:00:00",
-      "allDay": true,
       "title": "New Year's Eve",
       "people": [
         "thomas",
         "heather",
         "kayla",
         "kort"
-      ]
+      ],
+      "allDay": true
     },
     {
       "id": "86pppt34ehb5jdimhjnge6vafs",
       "start": "2027-01-01T00:00:00",
       "end": "2027-01-02T00:00:00",
-      "allDay": true,
       "title": "New Year's Day",
       "people": [
         "thomas",
         "heather",
         "kayla",
         "kort"
-      ]
+      ],
+      "allDay": true
     },
     {
       "id": "gg12r54gqbej3fbidolhibbjc8",
       "start": "2027-01-01T00:00:00",
       "end": "2027-01-02T00:00:00",
-      "allDay": true,
       "title": "New Year's Day Holiday (Banks Co.)",
       "people": [
         "kort"
-      ]
+      ],
+      "allDay": true
     },
     {
       "id": "pujgifvme2ub0r0frcpmsmsem4",
       "start": "2027-01-01T16:00:00",
       "end": "2027-01-01T19:30:00",
       "title": "Georgia Bulldogs vs BYU Cougars (Peach Bowl – CFP Quarterfinal) 🏈",
-      "loc": "Mercedes-Benz Stadium, Atlanta, GA",
       "people": [
         "thomas"
-      ]
+      ],
+      "loc": "Mercedes-Benz Stadium, Atlanta, GA"
     },
     {
       "id": "a2km5uvrh1icjne777icrommgc",
       "start": "2027-01-03T13:00:00",
       "end": "2027-01-03T16:00:00",
       "title": "Cowboys vs Giants 🏈",
-      "loc": "AT&T Stadium, Arlington, TX",
       "people": [
         "thomas"
-      ]
+      ],
+      "loc": "AT&T Stadium, Arlington, TX"
     },
     {
       "id": "mtt4lob1qs86gjqis5enrkgfek",
@@ -175,11 +184,11 @@
       "id": "077g4arv2ke0mdfdb272la0n3o",
       "start": "2027-01-04T00:00:00",
       "end": "2027-01-05T00:00:00",
-      "allDay": true,
       "title": "Professional Learning Day (Banks Co., no school)",
       "people": [
         "kort"
-      ]
+      ],
+      "allDay": true
     },
     {
       "id": "j7d0jj08cr9rovuog73fuf280c",
@@ -195,30 +204,30 @@
       "start": "2027-01-10T13:00:00",
       "end": "2027-01-10T16:00:00",
       "title": "Cowboys at Commanders (Week 18) 🏈 — time TBD",
-      "loc": "Northwest Stadium, Landover, MD",
       "people": [
         "thomas"
-      ]
+      ],
+      "loc": "Northwest Stadium, Landover, MD"
     },
     {
       "id": "71cub3b8armh97ueufdnkk86bf",
       "start": "2027-01-15T00:00:00",
       "end": "2027-01-16T00:00:00",
-      "allDay": true,
       "title": "Kona Ice at BCMS",
       "people": [
         "kort"
-      ]
+      ],
+      "allDay": true
     },
     {
       "id": "1r6demguoksqvgjlsplachs808",
       "start": "2027-01-18T00:00:00",
       "end": "2027-01-19T00:00:00",
-      "allDay": true,
       "title": "MLK Holiday (Banks Co.)",
       "people": [
         "kort"
-      ]
+      ],
+      "allDay": true
     },
     {
       "id": "09f3r78dckej88lr3bp8gbutql",
@@ -242,44 +251,47 @@
       "id": "egqflfupil9tahd3huvtqhd63g",
       "start": "2027-02-12T00:00:00",
       "end": "2027-02-16T00:00:00",
-      "allDay": true,
       "title": "Winter Break (Banks Co. Schools)",
       "people": [
         "kort"
-      ]
+      ],
+      "allDay": true
     },
     {
       "id": "25ji79le6qd34gep8343gb4u1q",
       "start": "2027-02-19T00:00:00",
       "end": "2027-02-20T00:00:00",
-      "allDay": true,
       "title": "Kona Ice at BCMS",
       "people": [
         "kort"
-      ]
+      ],
+      "allDay": true
     },
     {
       "id": "4i15vg4upasbat32fdi0gmnv61",
       "start": "2027-02-19T00:00:00",
       "end": "2027-02-20T00:00:00",
-      "allDay": true,
-      "title": "Kona Ice at BCMS",
-      "people": [
-        "kort"
-      ]
-    },
-    {
-      "id": "7ff7h25h4u8unsslk6b5o4ajkp",
-      "start": "2027-02-19T00:00:00",
-      "end": "2027-02-20T00:00:00",
-      "allDay": true,
       "title": "Kona Ice at BCMS",
       "people": [
         "thomas",
         "heather",
         "kayla",
         "kort"
-      ]
+      ],
+      "allDay": true
+    },
+    {
+      "id": "7ff7h25h4u8unsslk6b5o4ajkp",
+      "start": "2027-02-19T00:00:00",
+      "end": "2027-02-20T00:00:00",
+      "title": "Kona Ice at BCMS",
+      "people": [
+        "thomas",
+        "heather",
+        "kayla",
+        "kort"
+      ],
+      "allDay": true
     }
   ],
   "chores": [
