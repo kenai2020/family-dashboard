@@ -37,191 +37,188 @@
   "events": [
     {
       "id": "fb088d3l3pid7s3lvt6d2p4sf4",
+      "start": "2026-12-21T00:00:00",
+      "end": "2027-01-02T00:00:00",
+      "allDay": true,
       "title": "Christmas Holidays (Banks Co. Schools)",
       "people": [
-        "thomas",
-        "heather",
-        "kayla",
         "kort"
-      ],
-      "allDay": true,
-      "start": "2026-12-21T00:00:00",
-      "end": "2027-01-02T00:00:00"
+      ]
     },
     {
       "id": "hosi14krp448o7qv8l2625pdk8",
+      "start": "2026-12-31T00:00:00",
+      "end": "2027-01-01T00:00:00",
+      "allDay": true,
       "title": "New Year's Eve",
       "people": [
         "thomas",
         "heather",
         "kayla",
         "kort"
-      ],
-      "allDay": true,
-      "start": "2026-12-31T00:00:00",
-      "end": "2027-01-01T00:00:00"
+      ]
     },
     {
       "id": "86pppt34ehb5jdimhjnge6vafs",
+      "start": "2027-01-01T00:00:00",
+      "end": "2027-01-02T00:00:00",
+      "allDay": true,
       "title": "New Year's Day",
       "people": [
         "thomas",
         "heather",
         "kayla",
         "kort"
-      ],
-      "allDay": true,
-      "start": "2027-01-01T00:00:00",
-      "end": "2027-01-02T00:00:00"
+      ]
     },
     {
       "id": "gg12r54gqbej3fbidolhibbjc8",
+      "start": "2027-01-01T00:00:00",
+      "end": "2027-01-02T00:00:00",
+      "allDay": true,
       "title": "New Year's Day Holiday (Banks Co.)",
       "people": [
         "kort"
-      ],
-      "allDay": true,
-      "start": "2027-01-01T00:00:00",
-      "end": "2027-01-02T00:00:00"
+      ]
     },
     {
       "id": "pujgifvme2ub0r0frcpmsmsem4",
+      "start": "2027-01-01T16:00:00",
+      "end": "2027-01-01T19:30:00",
       "title": "Georgia Bulldogs vs BYU Cougars (Peach Bowl – CFP Quarterfinal) 🏈",
       "loc": "Mercedes-Benz Stadium, Atlanta, GA",
       "people": [
         "thomas"
-      ],
-      "start": "2027-01-01T16:00:00",
-      "end": "2027-01-01T19:30:00"
+      ]
     },
     {
       "id": "a2km5uvrh1icjne777icrommgc",
+      "start": "2027-01-03T13:00:00",
+      "end": "2027-01-03T16:00:00",
       "title": "Cowboys vs Giants 🏈",
       "loc": "AT&T Stadium, Arlington, TX",
       "people": [
         "thomas"
-      ],
-      "start": "2027-01-03T13:00:00",
-      "end": "2027-01-03T16:00:00"
+      ]
     },
     {
       "id": "mtt4lob1qs86gjqis5enrkgfek",
+      "start": "2027-01-03T13:00:00",
+      "end": "2027-01-03T16:00:00",
       "title": "Seahawks at Panthers 🏈",
       "people": [
         "heather"
-      ],
-      "start": "2027-01-03T13:00:00",
-      "end": "2027-01-03T16:00:00"
+      ]
     },
     {
       "id": "077g4arv2ke0mdfdb272la0n3o",
+      "start": "2027-01-04T00:00:00",
+      "end": "2027-01-05T00:00:00",
+      "allDay": true,
       "title": "Professional Learning Day (Banks Co., no school)",
       "people": [
         "kort"
-      ],
-      "allDay": true,
-      "start": "2027-01-04T00:00:00",
-      "end": "2027-01-05T00:00:00"
+      ]
     },
     {
       "id": "j7d0jj08cr9rovuog73fuf280c",
+      "start": "2027-01-10T13:00:00",
+      "end": "2027-01-10T16:00:00",
       "title": "Seahawks at Rams (Week 18) 🏈 — time TBD",
       "people": [
         "heather"
-      ],
-      "start": "2027-01-10T13:00:00",
-      "end": "2027-01-10T16:00:00"
+      ]
     },
     {
       "id": "tclc7an9p0gnn1eg7qcnvrpsr0",
+      "start": "2027-01-10T13:00:00",
+      "end": "2027-01-10T16:00:00",
       "title": "Cowboys at Commanders (Week 18) 🏈 — time TBD",
       "loc": "Northwest Stadium, Landover, MD",
       "people": [
         "thomas"
-      ],
-      "start": "2027-01-10T13:00:00",
-      "end": "2027-01-10T16:00:00"
+      ]
     },
     {
       "id": "71cub3b8armh97ueufdnkk86bf",
+      "start": "2027-01-15T00:00:00",
+      "end": "2027-01-16T00:00:00",
+      "allDay": true,
       "title": "Kona Ice at BCMS",
       "people": [
         "kort"
-      ],
-      "allDay": true,
-      "start": "2027-01-15T00:00:00",
-      "end": "2027-01-16T00:00:00"
+      ]
     },
     {
       "id": "1r6demguoksqvgjlsplachs808",
+      "start": "2027-01-18T00:00:00",
+      "end": "2027-01-19T00:00:00",
+      "allDay": true,
       "title": "MLK Holiday (Banks Co.)",
       "people": [
         "kort"
-      ],
-      "allDay": true,
-      "start": "2027-01-18T00:00:00",
-      "end": "2027-01-19T00:00:00"
+      ]
     },
     {
       "id": "09f3r78dckej88lr3bp8gbutql",
+      "start": "2027-01-19T08:30:00",
+      "end": "2027-01-19T12:00:00",
       "title": "District Spelling Bee",
       "people": [
         "kort"
-      ],
-      "start": "2027-01-19T08:30:00",
-      "end": "2027-01-19T12:00:00"
+      ]
     },
     {
       "id": "a1hl8p0u3gc7tqtnipaa24j8dg",
+      "start": "2027-01-19T19:00:00",
+      "end": "2027-01-19T22:00:00",
       "title": "Concert with Mom",
       "people": [
         "thomas"
-      ],
-      "start": "2027-01-19T19:00:00",
-      "end": "2027-01-19T22:00:00"
+      ]
     },
     {
       "id": "egqflfupil9tahd3huvtqhd63g",
+      "start": "2027-02-12T00:00:00",
+      "end": "2027-02-16T00:00:00",
+      "allDay": true,
       "title": "Winter Break (Banks Co. Schools)",
       "people": [
         "kort"
-      ],
-      "allDay": true,
-      "start": "2027-02-12T00:00:00",
-      "end": "2027-02-16T00:00:00"
+      ]
     },
     {
       "id": "25ji79le6qd34gep8343gb4u1q",
+      "start": "2027-02-19T00:00:00",
+      "end": "2027-02-20T00:00:00",
+      "allDay": true,
       "title": "Kona Ice at BCMS",
       "people": [
         "kort"
-      ],
-      "allDay": true,
-      "start": "2027-02-19T00:00:00",
-      "end": "2027-02-20T00:00:00"
+      ]
     },
     {
       "id": "4i15vg4upasbat32fdi0gmnv61",
+      "start": "2027-02-19T00:00:00",
+      "end": "2027-02-20T00:00:00",
+      "allDay": true,
       "title": "Kona Ice at BCMS",
       "people": [
         "kort"
-      ],
-      "allDay": true,
-      "start": "2027-02-19T00:00:00",
-      "end": "2027-02-20T00:00:00"
+      ]
     },
     {
       "id": "7ff7h25h4u8unsslk6b5o4ajkp",
+      "start": "2027-02-19T00:00:00",
+      "end": "2027-02-20T00:00:00",
+      "allDay": true,
       "title": "Kona Ice at BCMS",
       "people": [
         "thomas",
         "heather",
         "kayla",
         "kort"
-      ],
-      "allDay": true,
-      "start": "2027-02-19T00:00:00",
-      "end": "2027-02-20T00:00:00"
+      ]
     }
   ],
   "chores": [
